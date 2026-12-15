@@ -36,287 +36,323 @@ shades.bronze={
  Light:['#efbd94','Heller Sand','Light sand'],Medium:['#dd9966','Goldener Honig','Golden honey'],
  Tan:['#b56843','Warme Terrakotta','Warm terracotta'],Deep:['#69301c','Dunkler Espresso','Dark espresso']
 };
-const shadeName=(cat,nm)=>t(...shades[cat][nm].slice(1));
-const products = {
- match:{name:'The Match',price:55,image:'block',second:'hand',gallery:['hand','tone','pair','twist','matchset'],desc:['Cheek Balm + Pocket Lip · 12 Duos','Cheek Balm + Pocket Lip · 12 duos'],copy:['Such dir je eine Farbe für Wangen und Lippen aus. Beide Sticks schließen bündig zu einem Oval. Den Clip für die Brusttasche bekommst du dazu.','Pick a shade for cheeks and one for lips. The two sticks click together into a single oval. A detachable pocket clip comes with every duo.']},
- bronze:{name:'Soft Bronze',price:36,image:'bronze',second:'riviera',gallery:['depth','bronzetones','riviera','bronze','compact'],desc:['Bronzepuder mit Spiegel · 4 Töne','Bronzing powder with mirror · 4 shades'],copy:['Ein Hauch Wärme in einer Spiegeldose. Streiche den gepressten Bronzer mit einem weichen Pinsel über Schläfen und Wangenknochen.','A touch of warmth in a mirrored compact. Sweep the pressed powder over your temples and cheekbones with a soft brush.']},
- foldset:{name:'The Fold Set',price:99,image:'gift',second:'look',gallery:['gift','tone','ice','look','hand'],desc:['The Match + Fold Duo in Ice','The Match + Fold Duo in Ice'],copy:['Dein Duo mit Clip und dem eisblauen Sleeve. Häng es an den Henkel oder trag das Duo mit dem Clip am Blazer.','Your duo with a clip and an ice blue sleeve. Wear it on the handle of your bag or clip the duo to a blazer pocket.']},
- bronzeset:{name:'The Bronze Set',price:55,image:'bronzeset',second:'brush',gallery:['bronzeset','depth','brush','bronzetones','riviera'],desc:['Soft Bronze + Pocket Brush','Soft Bronze + Pocket Brush'],copy:['Soft Bronze mit Spiegel und der passende Reisepinsel in Bordeaux. Wähle eine von vier Farbtiefen.','Soft Bronze with a mirror and a matching pocket brush in burgundy. Choose one of four shades.']},
- fold:{name:'Fold Duo',price:49,image:'ice',second:'look',gallery:['ice','look','empty'],for:'match',desc:['Ice · Nappaleder','Ice · Nappa leather'],copy:['Die diagonale Falte aus eisblauem Nappaleder hält das geschlossene Duo. Nimm den Clip ab und befestige den Ring am Henkel.','A fold of ice blue nappa holds the closed duo. Remove the clip and fasten the hinged ring to your bag.']},
- cuff:{name:'Cuff',price:79,image:'cuff',gallery:['cuff','cuffdetail'],for:'match',desc:['Silver · Poliertes Metall','Silver · Polished metal'],copy:['Ein geschwungener Rahmen mit silbernem Glanz. Durch den offenen Ausschnitt bleiben beide Farben und die Fuge sichtbar. Schiebe das geschlossene Duo ohne Clip hinein.','A sculpted silver-tone frame. The cutout reveals the two halves and the seam between them. Slide in your closed duo without the clip.']},
- tint:{name:'Tint',price:45,image:'tint',gallery:['tint','tintdetail'],for:'match',desc:['Lemon · Transparentes Acetat','Lemon · Transparent acetate'],copy:['Licht fällt durch das zitronengelbe Acetat auf die beiden Sticks. Nimm den Clip ab, schiebe das geschlossene Duo hinein und häng es an deine Tasche.','Light passes through lemon acetate onto the two sticks. Remove the clip, slide in the closed duo and fasten the ring to your bag.']},
- loop:{name:'The Loop',price:24,image:'loop',second:'carry',gallery:['loop','carry'],for:'match',desc:['Bordeaux · Lederschlaufe','Bordeaux · Leather loop'],copy:['Lege die Lederschlaufe um den Taschenhenkel. Der Clip deines Duos rastet in den schmalen Metallsteg ein. Beide Farben bleiben sichtbar.','Wrap the leather loop around your bag handle. Snap the clip from your duo into the small metal bar. Both halves stay in view.']},
- compact:{name:'Fold Compact',price:59,image:'compact',second:'day',gallery:['compact','day','bronze'],for:'bronze',desc:['Butter · Runder Leder-Sleeve','Butter · Round leather sleeve'],copy:['Weiches Leder in Buttergelb für die runde Spiegeldose. Der Ring bleibt am Henkel, wenn du Soft Bronze zum Nachschminken herausnimmst.','Butter yellow leather cut to fit your mirrored compact. Leave the ring on your bag when you slip out Soft Bronze for a touch-up.']},
- brush:{name:'Pocket Brush',price:24,image:'brush',second:'bronzeset',gallery:['brush','bronzeset'],for:'bronze',desc:['Bordeaux · Pinsel mit Klappring','Bordeaux · Brush with hinged ring'],copy:['Die weiche Kuppel verteilt das Puder auf Schläfen und Wangen. Schütze die Borsten unterwegs mit der Kappe und häng den Pinsel am Ring auf.','Sweep powder over temples and cheeks with the soft dome. Pop on the protective cap and use the hinged ring to clip it onto your bag.']}
+
+shades.shade=shades.bronze;
+shades.liner={Rosewood:['#b57169','Rosenholz','Rosy nude'],Cocoa:['#85472f','Warmes Braun','Warm brown'],Plum:['#642437','Dunkle Pflaume','Deep plum']};
+shades.finish={
+ Ice:['#c7dfef'],Bordeaux:['#5c1829'],Ink:['#1b191a'],Butter:['#f4dea0'],Havana:['linear-gradient(60deg,#220b00,#ac5924 35%,#3b1603 55%,#a45a19 81%,#3e1500)'],
+ Rose:['#dfa5a7'],Smoke:['#737179'],Silver:['linear-gradient(45deg,#787a80,#eeeded,#999da3)'],Gold:['linear-gradient(45deg,#b98431,#ffeaba,#bb892c)']
 };
-const accessories=Object.keys(products).filter(id=>products[id].for);
-const sets={foldset:['match','fold'],bronzeset:['bronze','brush']};
-const isDuo=id=>id==='match'||id==='foldset';
-const isBronze=id=>id==='bronze'||id==='bronzeset';
+const leather=['Ice','Bordeaux','Ink'];
+const cheek=Object.keys(shades.cheek),lip=Object.keys(shades.lip),shade=Object.keys(shades.shade),liner=Object.keys(shades.liner);
+const makeup=['match','pen','wake','bronze'];
+const extras=['claw','fold','tint','cuff','wakesleeve','pensleeve','compact','brush','clip','loop'];
+const sets=['wardrobe','fullset','lipset','foldset','bronzeset'];
+const products={
+ match:{name:'The Match',price:55,image:'block',photos:['peptidepair','hand','twist','pairtones','rouge','peptidetones'],opts:{cheek,lip},sub:['Blush + getönter Peptid-Balm','Blush + tinted peptide balm'],copy:['Ein Tupfer Creme-Blush auf die Wangen, ein Hauch Farbe auf die Lippen. Der getönte Peptid-Balm hat eine runde Kuppe und ein transparentes, glänzendes Finish. Beide Sticks schließen flach aneinander.','A tap of cream blush on the cheeks, a wash of colour on the lips. The rounded peptide balm leaves a sheer, glossy tint. The two sticks click together along the flat edge.'],note:['Immer als Duo. Hüllen und Brusttaschenclip separat.','Always a duo. Sleeves and pocket clip sold separately.'],related:['fold','tint','cuff','clip','lipset']},
+ pen:{name:'Lip Pen',price:22,image:'pen',photos:['pencrop','lipset','pensleeve'],opts:{liner},sub:['Konturenstift · 3 Farben','Lip liner · 3 shades'],copy:['Mit der feinen Spitze zuerst den Lippenbogen zeichnen, dann die Mundwinkel verbinden. Die Linie mit dem Finger nach innen verwischen. Darüber den getönten Balm aus The Match tupfen.','Trace the Cupid’s bow with the fine tip and work inwards from the corners. Blur the line with a fingertip and tap the tinted balm from The Match over it.'],note:['Ein Konturenstift in deinem Farbton.','One lip liner in your chosen shade.'],related:['pensleeve','lipset','match']},
+ wake:{name:'Wake Me Up Cream',price:42,image:'wake',photos:['wakesleeve','fullset'],sub:['Leichte Tagescreme · 30 ml','Day cream · 30 ml'],copy:['Der erste Schritt am Morgen. Eine kleine Menge der leichten Gesichtscreme auf Wangen, Stirn und Kinn verteilen. Kurz einziehen lassen, bevor du Sonnenschutz und Make-up aufträgst.','The first step in the morning. Smooth a little of the light face cream over cheeks, forehead and chin. Let it settle before sunscreen and makeup.'],note:['Ein eisblauer Tiegel. Fold Cream ist separat erhältlich.','One ice blue jar. Fold Cream sold separately.'],related:['wakesleeve','fullset']},
+ bronze:{name:'Soft Bronze',price:36,image:'bronze',photos:['depth','bronzetones','riviera','bronzeset'],opts:{shade},sub:['Bronzepuder mit Spiegel · 4 Töne','Mirrored bronzer · 4 shades'],copy:['Mit einem weichen Pinsel etwas Puder aufnehmen und über Schläfen und Wangen streichen. Den Spiegel im Deckel brauchst du spätestens, wenn die Lippen wieder Farbe bekommen.','Swirl a soft brush over the pressed powder and sweep it across the temples and cheeks. Keep the mirror handy for a fresh touch of lip colour.'],note:['Eine Spiegeldose in deiner Farbe.','One mirrored compact in your chosen shade.'],related:['brush','compact','bronzeset']},
+ fold:{name:'Fold Duo',price:49,image:'duosleeve',photos:['look','empty'],opts:{finish:leather},for:'match',sub:['Nappaleder für The Match','Nappa leather for The Match'],copy:['Die schräge Falte gibt den Blick auf das +1 frei. Das geschlossene Duo gleitet von oben hinein. Der Ring bleibt am Taschenhenkel.','A diagonal fold reveals the +1. Slide the closed duo into the top. The ring stays on the handle of your bag.']},
+ tint:{name:'Tint Pocket',price:45,image:'acetate',photos:['block'],opts:{finish:['Rose','Smoke','Havana']},for:'match',sub:['Offene Acetattasche für The Match','Open acetate pocket for The Match'],copy:['Die tiefe, schräge Kante lässt fast die Hälfte des Duos frei. Greif es oben und zieh es mit einer Hand heraus. Durch das Acetat schimmert das zweifarbige Gehäuse.','A low diagonal opening leaves almost half the duo exposed. Grip it at the top and lift it out with one hand. The two colours show through the acetate.']},
+ cuff:{name:'Cuff',price:79,image:'cuffpair',photos:['block'],opts:{finish:['Silver','Gold']},for:'match',sub:['Poliertes Metall für The Match','Polished metal for The Match'],copy:['Ein schmales Band schwingt sich um das Duo. Durch den offenen Ausschnitt bleiben die beiden Hälften sichtbar. Wähle zwischen Silberglanz und warmem Goldton.','A slim band curves around the duo. The cutout reveals both halves of the case. Choose a cool silver or a warm gold finish.']},
+ wakesleeve:{name:'Fold Cream',price:49,image:'wakesleeve',photos:['wake'],opts:{finish:leather},for:'wake',sub:['Leder für Wake Me Up Cream','Leather for Wake Me Up Cream'],copy:['Ein weicher, tiefer Boden für den Tiegel. Die schräge Kante endet unter dem Deckel, damit du ihn am Rand greifen kannst.','A soft, deep base for the jar. The slanted edge stops below the lid so you can lift it out easily.']},
+ pensleeve:{name:'Fold Pen',price:29,image:'pensleeve',photos:['pen'],opts:{finish:leather},for:'pen',sub:['Leder für den Lip Pen','Leather for Lip Pen'],copy:['Der schlanke Köcher hängt am silberfarbenen Ring. Schiebe deinen Lip Pen mit aufgesetzter Kappe hinein.','A slim leather sheath suspended from a silver-tone ring. Slide in your Lip Pen with its cap on.']},
+ compact:{name:'Fold Compact',price:59,image:'compactsleeve',photos:['day','bronze'],opts:{finish:[...leather,'Butter']},for:'bronze',sub:['Leder für Soft Bronze','Leather for Soft Bronze'],copy:['Eine runde Tasche für die Spiegeldose. Die Falte ist an einer Seite tiefer, damit du das Compact mit zwei Fingern herausnehmen kannst.','A round pouch for the mirrored compact. The fold dips on one side so you can remove it with two fingers.']},
+ claw:{name:'The Claw',price:39,image:'claw',photos:['clawhair','clawbag'],opts:{finish:['Havana','Ice','Bordeaux']},sub:['Haarklammer mit Taschenanhänger','Hair claw with bag loop'],copy:['Haare hoch, Lederschlaufe ab. Wenn du das Haar wieder offen trägst, hängst du die Klammer mit der kurzen Lasche an den Taschenhenkel.','Hair up, loop off. When you let your hair down, hook the claw to your bag with its short leather strap.'],note:['Eine Haarklammer mit abnehmbarer schwarzer Lederschlaufe und Ring.','One hair claw with a detachable black leather strap and ring.'],related:['tint','fold']},
+ clip:{name:'The Clip',price:16,image:'clip',photos:['dance'],for:'match',sub:['Brusttaschenclip für The Match','Pocket clip for The Match'],copy:['Der silberfarbene Clip sitzt auf der Rückseite des geschlossenen Duos. So trägst du es an der Brusttasche deines Blazers.','The silver-tone clip fits onto the back of your closed duo. Slip it onto the breast pocket of your blazer.'],note:['Nur der Clip. Separat erhältlich, in keinem Set enthalten.','Clip only. Sold separately and never bundled.'],related:['match','loop']},
+ loop:{name:'The Loop',price:24,image:'loop',photos:['carry'],for:'match',sub:['Lederschlaufe für The Clip','Leather loop for The Clip'],copy:['Lege die bordeauxrote Lederschlaufe um den Henkel und befestige den Clip des Duos am schmalen Metallsteg.','Wrap the burgundy leather loop around your bag handle and secure the duo’s clip to the narrow bar.'],note:['Nur die Lederschlaufe. Du benötigst The Clip zusätzlich.','Leather loop only. Requires The Clip, sold separately.'],related:['clip','match']},
+ brush:{name:'Pocket Brush',price:24,image:'brush',photos:['bronzeset'],for:'bronze',sub:['Reisepinsel mit Ring','Travel brush with ring'],copy:['Die weiche Kuppel verteilt das Puder auf den Wangen. Die Kappe schützt die Borsten auf dem Weg nach Hause.','A soft dome to sweep powder onto cheeks. Put the cap back on to protect the bristles on the way home.'],note:['Ein Pinsel mit Kappe.','One brush with cap.'],related:['bronze','bronzeset']},
+ lipset:{name:'The Lip Set',price:69,image:'lipset',parts:['match','pen'],opts:{cheek,lip,liner},sub:['The Match + Lip Pen','The Match + Lip Pen'],copy:['Die Kontur in Cocoa, darüber ein Hauch Satin? Stell deine Lippenkombination zusammen und wähle den Blush dazu.','A Cocoa outline with a wash of Satin? Pair your liner and balm, then pick the blush to go with them.']},
+ foldset:{name:'The Fold Set',price:99,image:'foldset',parts:['match','fold'],opts:{cheek,lip,finish:leather},sub:['The Match + Fold Duo','The Match + Fold Duo'],copy:['Wähle die beiden Farben deines Duos und den Leder-Sleeve für die Tasche.','Pick the shades for your duo and a leather sleeve to carry them.']},
+ bronzeset:{name:'The Bronze Set',price:55,image:'bronzeset',parts:['bronze','brush'],opts:{shade},sub:['Soft Bronze + Pocket Brush','Soft Bronze + Pocket Brush'],copy:['Wähle deinen Bronzer. Der kleine Pinsel kommt mit.','Choose your shade of Soft Bronze. The brush comes along.']},
+ fullset:{name:'The Full Set',price:139,image:'fullset',parts:makeup,opts:{cheek,lip,liner,shade},sub:['Alle vier Beauty-Produkte','All four beauty products'],copy:['Tagespflege, das Duo für Wangen und Lippen, ein feiner Konturenstift und Bronzer mit Spiegel. Vier Produkte für deinen Look.','Day cream, the duo for cheeks and lips, a precise lip liner and a bronzer with mirror. Four products for your look.']},
+ wardrobe:{name:'The Wardrobe',price:319,image:'wardrobe',parts:[...makeup,'fold','pensleeve','wakesleeve','compact','brush'],opts:{cheek,lip,liner,shade,finish:leather},sub:['Die ganze Routine mit vier Sleeves','The full routine with four sleeves'],copy:['Alle vier Beauty-Produkte, für jedes ein passender Leder-Sleeve und die Pocket Brush. Du bestimmst die Make-up-Töne und eine gemeinsame Lederfarbe.','All four beauty products with a fitting leather sleeve for each, plus Pocket Brush. Pick your makeup shades and one leather colour for the four sleeves.']}
+};
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
-const valid=(s,name)=>own(shades[s],name);
-const saveFor=id=>sets[id].reduce((acc,part)=>acc+products[part].price,0)-products[id].price;
-function makeItem(id,cheek,lip,qty=1,shade=null) {
- return {id,cheek:isDuo(id)?cheek:null,lip:isDuo(id)?lip:null,quantity:qty,shade:isBronze(id)?shade:null};
+const valueFor=(id,k,value)=>products[id].opts?.[k]?.find(v=>v.toLowerCase()===String(value).toLowerCase());
+const defaults={cheek:'Poplin',lip:'Satin',shade:'Medium',liner:'Rosewood',finish:'Ice'};
+const members=id=>products[id].parts||[id];
+const sumParts=id=>members(id).reduce((sum,i)=>sum+products[i].price,0);
+const fieldLabel=(k,id)=>({cheek:'Cheek Blush',lip:'Tinted Peptide Lip Balm',liner:'Lip Pen',shade:'Soft Bronze',finish:id==='wardrobe'?t('Alle vier Sleeves','All four sleeves'):id==='foldset'?'Fold Duo':t('Farbe','Colour')})[k];
+const fields=id=>Object.keys(products[id].opts||{});
+function initial(id,source={}){
+ const row={id};
+ for(const k of fields(id))row[k]=valueFor(id,k,source[k])||valueFor(id,k,defaults[k])||products[id].opts[k][0];
+ return row;
 }
-const okItem=x=>x&&own(products,x.id)&&Number.isInteger(x.quantity)&&x.quantity>0&&x.quantity<=99&&(!isDuo(x.id)||(valid('cheek',x.cheek)&&valid('lip',x.lip)))&&(!isBronze(x.id)||valid('bronze',x.shade));
-let stored = local.read('bag',[]);
-let bag=Array.isArray(stored)?stored.filter(okItem).map(s=>makeItem(s.id,s.cheek,s.lip,s.quantity,s.shade)):[];
+const lineItem=(row,quantity=1)=>({...initial(row.id,row),quantity});
+const same=(a,b)=>a.id===b.id&&fields(b.id).every(k=>a[k]===b[k]);
+const okItem=x=>x&&own(products,x.id)&&Number.isInteger(x.quantity)&&x.quantity>0&&x.quantity<=99&&fields(x.id).every(k=>valueFor(x.id,k,x[k])||k==='finish'&&!x[k]&&['foldset','fold','cuff','compact'].includes(x.id));
+const stored=local.read('bag',[]);
+let bag=Array.isArray(stored)?stored.filter(okItem).map(s=>lineItem({...s,finish:s.finish||(s.id==='compact'?'Butter':undefined)},s.quantity)):[];
 const totalQty=()=>bag.reduce((sum,i)=>sum+i.quantity,0);
 const totalPrice=()=>bag.reduce((sum,i)=>sum+i.quantity*products[i.id].price,0);
-const choice={id:'match',cheek:'Poplin',lip:'Satin',bronze:'Medium',pic:0,edit:-1};
-let slide=0,mode='',filter='all',accessFilter='all',campaign=0;
-function header(){
- $('#header').innerHTML=`<nav class="major" aria-label="${t('Hauptmenü','Main menu')}">
- <button class="shop-toggle" data-act="shop" aria-expanded="false" aria-controls="shoplist">Shop ${icon('down',14)}</button>
- <button data-act="category:acc">${t('Accessoires','Accessories')}</button>
- <a href="#campaign">${t('Kampagne','Campaign')}</a>
- </nav><div class="minor">${small('menu','menu',t('Menü','Menu'))}${small('search','search',t('Suchen','Search'))}</div>
- ${mark()}<nav class="utilities" aria-label="${t('Optionen','Options')}">
- <button class="lang" data-act="language" aria-label="${t('Switch to English','Auf Deutsch umstellen')}">${en?'EN':'DE'} <span>/</span> € ${icon('down',13)}</button>
- ${small('search','search',t('Suche','Search'),'desktop')}
- <button class="bag" data-act="bag">${icon('bag',22)}<span class="desktop">${t('Tasche','Bag')}</span><span class="count">(${totalQty()})</span></button>
- </nav><div id="shoplist" hidden></div>`;
+let choice,edit=-1,pic=0,mode='',campaign=0,filter='all';
+const selected={};
+for(const id of Object.keys(products))selected[id]=initial(id);
+selected.fold.finish='Ice';selected.wakesleeve.finish='Bordeaux';selected.pensleeve.finish='Ink';selected.compact.finish='Ice';selected.claw.finish='Havana';
+const goBtn=(act,title)=>button(act,title,'textlink');
+const swatch=(key,val)=>`<i aria-hidden="true" style="--tone:${shades[key][val][0]}"></i>`;
+
+const photolabels={
+ clawhair:['The Claw im Haar','The Claw in the hair'],clawbag:['The Claw als Taschenanhänger','The Claw as a bag charm'],
+ look:['Fold Duo in Ice an einer Tasche','Fold Duo in Ice on a bag'],night:['Caro beim Ausgehen mit ihrer Freundin','Caro on a night out with her friend'],
+ after:['Zwei Freundinnen vor dem Spiegel','Two friends at the mirror'],dance:['Ein Duo am Revers','A duo on a blazer'],riviera:['Soft Bronze am Meer','Soft Bronze by the sea'],
+ hand:['The Match in der Hand','The Match in hand'],twist:['Die zwei Hälften von The Match','Two halves of The Match'],peptidepair:['Cheek Blush und getönter Peptid-Balm','Cheek Blush and Tinted Peptide Lip Balm']
+};
+const alt=(key,defaultText='')=>photolabels[key]?t(...photolabels[key]):defaultText;
+const strips={duosleeve:3,compactsleeve:3,pensleeve:3,wakesleeve:3,cuffpair:2,claw:3,acetate:3};
+const shadeKeys={cheek:'rouge',lip:'peptidetones'};
+function colourPhoto(k,v){
+ const source=shadeKeys[k];
+ const x=k==='lip'?[22.3,40.8,59.3,77.7]:[18.1,39.6,61,82.6];
+ const n=['Poplin','Suede','Satin','Velvet'].indexOf(v);
+ return `<span class="stick ${k}" style="--off:${50-x[n]*5.85}%">${img(source,v,'',true)}<span>${v}</span></span>`;
 }
-const slides=()=>[
- {img:'caro',mini:'Caro Daur × +1',head:'The Match',body:t('Cheek Balm und Pocket Lip.','Your Cheek Balm and Pocket Lip.')+'<br>'+t('Zwei Farben, die zusammenklicken.','Two shades that click into place.'),cta:t('Duo zusammenstellen','Build your duo'),action:'open:match',alt:t('KI-Porträt von Caro Daur vor eisblauem Himmel','AI portrait of Caro Daur against an ice blue sky')},
- {img:'riviera',mini:t('Neu   /   4 Töne','New   /   4 shades'),head:'Soft Bronze',body:t('Wärme für die Wangen.<br>Ein Spiegel für unterwegs.','Warmth for your cheeks.<br>A mirror for the road.'),cta:t('Farbton finden','Find your shade'),action:'open:bronze',alt:t('KI-Kampagne mit Caro Daur am Meer und Soft Bronze','AI campaign with Caro Daur by the sea and Soft Bronze')},
- {img:'look',mini:'Fold Duo   /   Ice',head:'Wear it out',body:t('Dein Duo im eisblauen Leder-Sleeve.','Your duo in ice blue leather.')+'<br>'+t('Mit einem Klick an deiner Tasche.','One click onto your bag.'),cta:t('Alle Accessoires','All accessories'),action:'category:acc',alt:t('Fold Duo in Ice am schwarzen Taschenhenkel','Fold Duo in Ice on a black bag')},
- {img:'after',mini:t('Die Kampagne','The campaign'),head:'Your +1',body:t('Wir wollten nur bis zehn bleiben.','We said we’d leave by ten.')+'<br>'+t('Dann wurde es 01:43 Uhr.','Then it was 1:43 am.'),cta:t('Zur Kampagne','View campaign'),action:'goto:campaign',alt:t('Zwei Freundinnen im Blitzlicht','Two friends on a night out')}
-];
-function hero(){
- const a=slides()[slide],h=$('.hero');
- h.dataset.slide=slide;
- h.innerHTML=`${img(a.img,a.alt,'stage',true)}<div class="hero-copy"><span class="micro">${a.mini}</span><h1>${a.head}</h1><p>${a.body}</p>${button(a.action,a.cta)}</div>
- ${slide===2?'':`<span class="campaign-credit">${t('KI-Kampagnenmotiv','AI campaign image')}</span>`}
- <div class="slide-count"><span>0${slide+1}</span><div class="gauge"><i style="--step:${slide}"></i></div><span>04</span></div>
- <div class="slide-arrows">${small('slide:-1','left',t('Vorheriges Motiv','Previous slide'),'round')}${small('slide:1','right',t('Nächstes Motiv','Next slide'),'round')}</div>`;
+function photo(id,row,key=products[id].image,eager=false){
+ const p=products[id],descr=alt(key,p.name);
+ if(key==='pairtones')return `<span class="pairshots">${colourPhoto('cheek',row.cheek)}${colourPhoto('lip',row.lip)}</span>`;
+ if(key==='pencrop'){
+  const pos={Rosewood:29.1,Cocoa:49.2,Plum:68.9}[row.liner];
+  return `<span class="zoompen" style="--off:${50-pos*5.25}%">${img('pen','Lip Pen · '+row.liner,'',true)}<small>${row.liner}</small></span>`;
+ }
+ if(key==='depth'){
+  const n=shade.indexOf(row.shade);
+  return `<span class="bronze-photo" style="--x:${n%2*-100}%;--y:${n>1?-100:0}%"><span class="quad">${img('bronzetones','Soft Bronze · '+row.shade,'',eager)}</span></span>`;
+ }
+ if(strips[key]){
+  if(key==='compactsleeve'&&row.finish==='Butter')return photo(id,row,'compact',eager);
+  const family=({claw:'claw',cuffpair:'cuff',acetate:'tint',compactsleeve:'compact',pensleeve:'pensleeve',wakesleeve:'wakesleeve',duosleeve:'fold'})[key];
+  const n=Math.max(products[family].opts.finish.indexOf(row.finish),0);
+  return `<span class="strip s-${key}" style="--size:${strips[key]*100}%;--left:${n*-100}%">${img(key,products[family].name+' · '+products[family].opts.finish[n],'',eager)}</span>`;
+ }
+ if(key==='kit')return `<span class="kit">${['duosleeve','pensleeve','wakesleeve','compactsleeve'].map(k=>photo('wardrobe',row,k,true)).join('')}</span>`;
+ return `<span class="shot ph-${key}">${img(key,descr,'',eager)}</span>`;
 }
-const frame=(id,photo,cls='',a='',priority=false)=>`<span class="frame f-${photo} item-${id} ${cls}">${img(photo,a,'',priority)}</span>`;
-function tile(id) {
- const p=products[id], caption=t(...p.desc);
- const label=p.for?products[p.for].name:(sets[id]?'Set':id==='match'?t('Mit Clip','With clip'):t('Neu','New'));
- return `<article class="card">
-   <button class="tile" data-act="open:${id}" aria-label="${p.name} · ${money(p.price)}">
-    ${frame(id,p.image,'base',p.name)}${p.second?frame(id,p.second,'hover'):''}
-    <span class="label">${label}</span>
+function tile(id){
+ const p=products[id],row=selected[id],f=fields(id)[0];
+ const previewKey=id==='bronze'?'depth':p.image;
+ const dots=(f&&f!=='cheek')?p.opts[f].map(s=>`<button data-act="swatch:${id}:${f}:${s}" aria-label="${p.name} · ${s}" aria-pressed="${s===row[f]}" title="${s}">${swatch(f,s)}</button>`).join(''):'';
+ return `<article class="card" data-id="${id}">
+   <button class="tile" data-act="open:${id}" aria-label="${p.name} · ${money(p.price)}">${photo(id,row,previewKey)}
     <span class="quick">${icon('add',19)}</span>
    </button>
    <div class="cardname"><button data-act="open:${id}">${p.name}</button><span>${money(p.price)}</span></div>
-   <p>${caption}</p>
-   ${isBronze(id)?bronzeDots(id):''}
+   <p>${t(...p.sub)}</p>
+   ${dots?`<div class="swatches">${dots}<small>${row[f]}</small></div>`:''}
  </article>`;
 }
-function bronzeDots(id){
- return `<div class="dots">${Object.entries(shades.bronze).map(([s,c])=>`<button data-act="depth:${id}:${s}" aria-label="${products[id].name} · ${s}" title="${s}" style="--c:${c[0]}"></button>`).join('')}</div>`;
+function header(){
+ $('#header').innerHTML=`<nav class="major" aria-label="${t('Hauptmenü','Main menu')}">
+ <a href="#collection">Beauty</a><button data-act="goto:accessories">${t('Accessoires','Accessories')}</button><a href="#sets">Sets</a><a href="#campaign">${t('Kampagne','Campaign')}</a>
+ </nav><div class="minor">${small('menu','menu',t('Menü','Menu'))}${small('search','search',t('Suchen','Search'))}</div>
+ ${mark()}<nav class="utilities" aria-label="${t('Optionen','Options')}">
+ <button class="lang" data-act="language" aria-label="${t('Switch to English','Auf Deutsch umstellen')}">${en?'EN':'DE'} / €</button>
+ ${small('search','search',t('Suche','Search'),'desktop',20)}
+ <button class="bag" data-act="bag">${icon('bag',20)}<span class="desktop">${t('Tasche','Bag')}</span><span class="count">(${totalQty()})</span></button>
+ </nav>`;
+ headerScroll();
 }
-function filters(tabs,act,value){
- return `<nav class="tabs" aria-label="${act==='filter'?'Beauty':t('Accessoires','Accessories')}">${tabs.map(([a,b])=>`<button data-act="${act}:${a}" aria-pressed="${value===a}">${b}</button>`).join('')}</nav>`;
+function headerScroll(){
+ $('#header').classList.toggle('scrolled',window.scrollY>70);
 }
-function collection(){
- const tabs=[['all',t('Alle','All')],['makeup','Make-up'],['sets','Sets']];
- const list={all:['match','bronze','foldset','bronzeset'],makeup:['match','bronze'],sets:['foldset','bronzeset']};
- $('#collection').innerHTML=`<div class="section-top"><h2>${t('Die Kollektion','The collection')}</h2>${filters(tabs,'filter',filter)}</div>
- <div class="grid ${filter==='all'?'':'twoup'}">${list[filter].map(tile).join('')}</div>`;
-}
-function accessoriesSection(){
- const tabs=[['all',t('Alle','All')],['match','The Match'],['bronze','Soft Bronze']];
- $('#accessories').innerHTML=`<div class="section-top"><div><p class="micro">Wear your +1</p><h2>${t('Accessoires','Accessories')}</h2></div>${filters(tabs,'compatible',accessFilter)}</div>
- <div class="grid accessory-grid ${accessFilter}">${accessories.filter(id=>accessFilter==='all'||products[id].for===accessFilter).map(tile).join('')}</div>`;
-}
+window.addEventListener('scroll',headerScroll,{passive:true});
 function scene(){
- $('#store').innerHTML=`<section class="hero" id="home" aria-roledescription="Carousel" aria-label="${t('Kampagnen','Campaigns')}"></section>
- <section id="collection"></section>
- <section class="wear split" id="fold">
-  <button class="carry-photo photo" data-act="open:fold">${img('look',t('Fold Duo in Ice an einer schwarzen Ledertasche','Fold Duo in Ice on a black bag'))}<span>Fold Duo · Ice ${icon('right',18)}</span></button>
-  <button class="carry-photo photo" data-act="open:compact">${img('day',t('Fold Compact in Butter am Henkel einer braunen Tasche','Fold Compact in Butter on a brown bag'))}<span>Fold Compact · Butter ${icon('right',18)}</span></button>
+ $('#store').innerHTML=`<section class="cover" id="home">
+ ${img('film',t('KI-Kampagne mit Caro Daur am Meer','AI campaign with Caro Daur by the sea'),'film',true)}
+ <div class="covertext"><h1>${img('mark','+1','',true)}<span>by Caro Daur</span></h1>
+ <p>Beauty to go.</p>${goBtn('goto:collection',t('Kollektion entdecken','Discover the collection'))}</div>
+ <span class="credit">${t('KI-Kampagnenmotiv','AI campaign image')}</span></section>
+ <section id="collection" class="catalog">
+ <div class="sect"><h2>Beauty</h2>${goBtn('goto:sets',t('Alle Sets','All sets'))}</div>
+ <div class="grid">${makeup.map(tile).join('')}</div>
  </section>
- <section id="accessories"></section>
- <section class="edit split" id="duo">
-  <div class="photo">${img('hand',t('Das Duo locker in der Hand','The duo in one hand'))}</div>
-  <div class="storycopy"><div class="micro">01 &nbsp; / &nbsp; The Match</div><h2>Better<br><em>together.</em></h2>
-  <p>${t('Das Plus gehört auf die Wangen. Die Eins auf die Lippen. Zusammen werden sie zum Duo für deine Tasche. Mit dem abnehmbaren Clip trägst du es am Blazer.','The plus goes on your cheeks. The one goes on your lips. Click them together and take them anywhere. Wear the duo on your blazer with the removable clip.')}</p>
-  ${button('open:match',t('Mein Match finden','Find my Match'),'linebtn')}</div>
- </section>
- <section class="lookbook" id="looks"><div class="section-top"><h2>${t('Drei Looks zum Start','Three looks to try')}</h2><button class="linebtn" data-act="open:match">${t('Alle 12 Kombinationen','All 12 combinations')} ${icon('right',20)}</button></div><div class="lookgrid">
- ${looks.map(([l,r],n)=>`<button class="look" data-act="look:${n}"><span class="portrait">${img(['satin','suede','velvet'][n],l+' × '+r)}<span class="pairdot" style="--a:${shades.cheek[l][0]};--b:${shades.lip[r][0]}"></span></span><span class="look-title">${l} × ${r} ${icon('right')}</span><span class="text">${[t('Kühles Rosé und Kirschrot','Cool rose and cherry red'),t('Terrakotta und warmes Braunrot','Terracotta and warm chestnut'),t('Tiefe Beere und Pflaume','Deep berry and dark plum')][n]}</span></button>`).join('')}
- </div></section>
- <section class="sun split" id="bronze">
- <div class="storycopy"><div class="micro">02 &nbsp; / &nbsp; Soft Bronze</div>
- <h2>Golden<br><em>hour.</em></h2>
- <p>${t('Ein Pinselstrich über Schläfen und Wangen. Vier Töne von hellem Sand bis zu dunklem Espresso, in einer Dose mit Spiegel.','A soft sweep across temples and cheeks. Four shades from light sand to deep espresso, in a mirrored compact.')}</p>
- ${bronzeDots('bronze')}
- ${button('open:bronze',t('Soft Bronze entdecken','Explore Soft Bronze')+' · '+money(36),'linebtn')}</div>
- <div class="photo">${img('riviera',t('KI-Motiv mit Caro Daur und Soft Bronze am Meer','AI campaign image of Caro Daur with Soft Bronze by the sea'))}<span class="caption">${t('KI-Kampagnenmotiv','AI campaign image')}</span></div>
- </section>
- <section class="campaign" id="campaign"></section>`;
- hero();collection();accessoriesSection();campaignSection();
+ <section id="duo" class="story duo"><div class="storyimage">${img('peptidepair',alt('peptidepair'))}</div>
+ <div class="storytext"><h2>The Match</h2><p>${t('Das Plus auf die Wangen, die Eins auf die Lippen. Drei Blushtöne und vier getönte Peptid-Balms. Du entscheidest, welche beiden zusammenklicken.','A plus on your cheeks, a one on your lips. Three blushes and four tinted peptide balms. You choose which two click together.')}</p>
+ <div class="pairs">${looks.map(([a,b],n)=>`<button data-act="look:${n}"><span class="chip" style="--one:${shades.cheek[a][0]};--two:${shades.lip[b][0]}"></span>${a} × ${b}${icon('right',17)}</button>`).join('')}</div>
+ ${goBtn('open:match',t('Duo zusammenstellen','Build your duo')+' · '+money(55))}</div></section>
+ <section class="clawstory" id="claw">
+ <div class="clawphotos">${img('clawhair',alt('clawhair'))}${img('clawbag',alt('clawbag'))}</div>
+ <div class="clawcopy"><h2>The Claw</h2><p>${t('Im Haar oder an der Tasche. Mit einer abnehmbaren Lederschlaufe.','In your hair or on your bag. With a detachable leather loop.')}</p>${goBtn('open:claw',t('Drei Farben entdecken','Discover three colours'))}</div></section>
+ <section class="catalog" id="accessories"></section>
+ <section id="sets" class="sets">
+ <div class="story wardrobe"><div class="storytext"><div class="kicker">${t('Das große Set','The complete set')}</div><h2>The Wardrobe</h2>
+ <p>${t('Vier Beauty-Produkte, vier passende Lederhüllen und die Pocket Brush in einer bordeauxroten Box.','Four beauty essentials, four matching sleeves and Pocket Brush in one burgundy box.')} ${t('Du wählst alle Make-up-Töne und eine Lederfarbe für das ganze Set.','Choose your shades and one leather colour for the whole set.')}</p>
+ ${goBtn('open:wardrobe',t('Set zusammenstellen','Build the set')+' · '+money(319))}</div>
+ <button class="storyimage" data-act="open:wardrobe">${img('wardrobe','The Wardrobe · Ice')}</button></div>
+ <div class="catalog"><div class="sect"><h2>${t('Weitere Sets','More sets')}</h2></div><div class="grid">${sets.slice(1).map(tile).join('')}</div></div></section>
+ <section id="campaign" class="campaign"></section>`;
+ accessoriesSection();campaignSection();
 }
+const categories=()=>[['all',t('Alle','All')],['match','The Match'],['pen','Lip Pen'],['wake','Wake Me Up'],['bronze','Soft Bronze'],['claw',t('Haare','Hair')]];
+function accessoriesSection(){
+ const ids=extras.filter(id=>filter==='all'||products[id].for===filter||id===filter);
+ const prevScroll=$('#accessories .filters')?.scrollLeft||0;
+ $('#accessories').innerHTML=`<div class="sect"><h2>${t('Accessoires','Accessories')}</h2>
+ <nav class="filters" aria-label="${t('Passend zu','Fits')}">${categories().map(([k,v])=>`<button data-act="filter:${k}" aria-pressed="${filter===k}">${v}</button>`).join('')}</nav></div>
+ <div class="grid gear ${ids.length<4?'short':''}">${ids.map(tile).join('')}</div>`;
+ if(filter!=='all')$('#accessories .filters').scrollLeft=prevScroll;
+}
+const campaignScenes=()=>[
+ ['night','21:12',t('„Nur bis zehn.“','“Just until ten.”'),t('Caro nimmt Poplin für die Wangen. Welche Farbe kommt auf die Lippen? Das entscheidet ihre beste Freundin.','Caro picks Poplin for her cheeks. Her best friend gets to choose what goes on her lips.')],
+ ['dance','23:36',t('Hände frei.','Hands free.'),t('Die Tasche bleibt am Tisch. Das Duo kommt mit dem separaten Clip an den Blazer ihres Tanzpartners.','The bag stays at the table. The duo clips onto her dance partner’s blazer with the optional pocket clip.')],
+ ['after','01:43',t('„Noch einen Song.“','“One more song.”'),t('Satin auf den Lippen. Eine kurze Pause vor dem Spiegel, dann zurück auf die Tanzfläche.','Satin on the lips. A minute in front of the mirror, then back on the dance floor.')]
+];
 function campaignSection(){
- const scenes=[
-  ['night','21:12',t('„Nur bis zehn.“','“Just until ten.”'),t('Zwei Freundinnen, eine Einladung. Die Lippen in Satin, das Rouge in Poplin. Am Henkel der Tasche schwingt das +1.','Two friends, one invitation. Satin on the lips, Poplin on the cheeks. A +1 swinging from the handle of a bag.')],
-  ['dance','23:36',t('Hände frei.','Hands free.'),t('Die Tasche bleibt am Tisch. Das Duo kommt mit dem Clip an die Brusttasche des Blazers.','The bag stays at the table. The Match clips onto her dance partner’s blazer.')],
-  ['after','01:43',t('„Noch einen Song.“','“One more song.”'),t('Längst nach zehn. Ein letzter Blick in den Spiegel, ein Hauch Farbe und zurück zu der Person, mit der man immer länger bleibt.','Long past ten. One last look in the mirror, a touch of colour, and back to the person you always stay out late with.')]
- ];
- const [photo,time,title,copy]=scenes[campaign];
- $('#campaign').innerHTML=`<div class="campaign-copy"><div class="micro">${t('Die Kampagne','Campaign')} &nbsp;·&nbsp; ${time}</div><h2>${title}</h2><p>${copy}</p>
- ${button('look:0',t('Den Look ansehen','Explore the look'),'linebtn')}
- <div class="counter">${small('story:-1','left',t('Zurück','Previous'),'round')} ${scenes.map(([x,tm],i)=>`<button class="time" data-act="time:${i}" aria-pressed="${campaign===i}">${tm}</button>`).join('')} ${small('story:1','right',t('Weiter','Next'),'round')}</div></div>
- <div class="photo">${img(photo,title,'still photo-'+photo)}<span class="caption">${t('KI-Kampagnenmotiv','AI campaign image')}</span></div>`;
+ const scenes=campaignScenes(),[photoKey,tm,h,desc]=scenes[campaign];
+ $('#campaign').innerHTML=`<div class="campaign-photo">${img(photoKey,alt(photoKey),'still photo-'+photoKey)}<span class="credit">${t('KI-Kampagnenmotiv','AI campaign image')}</span></div>
+ <div class="storytext"><div class="clock">${scenes.map(([x,v],i)=>`<button data-act="time:${i}" aria-pressed="${campaign===i}">${v}</button>`).join('')}</div>
+ <h2>${h}</h2><p>${desc}</p>
+ ${campaign===1?goBtn('open:clip',t('Zum Clip','View clip')):goBtn('look:0',t('Zum Look','See the look'))}
+ <div class="arrows">${small('story:-1','left',t('Zurück','Back'))}${small('story:1','right',t('Weiter','Next'))}</div></div>`;
 }
 function footer(){
- $('#footer').innerHTML=`<div class="foothead">${mark()}<h2>Who’s your <em>plus one?</em></h2>${small('goto:home','up',t('Nach oben','Back to top'),'round')}</div>
- <div class="footlinks"><span>© +1 Beauty</span><a href="#collection">Shop</a><button data-act="info">${t('Fragen & Antworten','FAQ')}</button><button data-act="about">${t('Über +1','About +1')}</button><button data-act="privacy">${t('Datenschutz','Privacy')}</button><a href="/konzept" data-guide>Brand Guide</a><span>${t('Kollektion in Vorschau · KI-Motive','Collection preview · AI images')}</span></div>`;
+ $('#footer').innerHTML=`<div class="foothead">${mark()}<p>Who’s your <em>plus one?</em></p>${small('goto:home','up',t('Nach oben','Back to top'))}</div>
+ <div class="footlinks"><span>© +1 Beauty</span><button data-act="info">${t('Fragen & Antworten','FAQ')}</button><button data-act="about">${t('Über +1','About +1')}</button><button data-act="privacy">${t('Datenschutz','Privacy')}</button><a href="/konzept" data-guide>Brand Guide</a><span>${t('Designvorschau · KI-Motive','Design preview · AI images')}</span></div>`;
 }
 function render(){
  document.documentElement.lang=en?'en':'de';header();scene();footer();
 }
-
-
-function dismissMenu(){
- const list=$('#shoplist');if(!list)return;
- list.hidden=true;$('.shop-toggle').setAttribute('aria-expanded','false');
-}
-function shopmenu(){
- const list=$('#shoplist');
- if(!list.hidden){dismissMenu();return}
- list.innerHTML=`<nav><div><span class="micro">Drop 01</span><button data-act="category:all">${t('Beauty & Sets','Beauty & sets')}</button><button data-act="category:acc">${t('Alle Accessoires','All accessories')}</button><button data-act="goto:looks">${t('Looks ansehen','See the looks')}</button></div>
- ${['match','bronze','fold','cuff','compact'].map(id=>`<button data-act="open:${id}">${frame(id,products[id].image)}${products[id].name}</button>`).join('')}</nav>`;
- list.hidden=false;$('.shop-toggle').setAttribute('aria-expanded','true');
-}
 const xButton=()=>small('close','close',t('Schließen','Close'),'close');
 function show(type,html,label,keep=false){
- dismissMenu();
- const scroll=drawer.scrollTop;
+ 
+ const scroll=drawer.scrollTop,infoScroll=$('.panel-info',drawer)?.scrollTop||0;
  mode=type;
  drawer.className=type;
  drawer.innerHTML=label?`<div class="panel-top"><h2 id="panelTitle">${label}</h2>${xButton()}</div><div class="panel-content">${html}</div>`:html;
  if(!drawer.open)drawer.showModal();
  document.documentElement.classList.add('locked');
  drawer.scrollTop=keep?scroll:0;
+ if(keep&&$('.panel-info',drawer))$('.panel-info',drawer).scrollTop=infoScroll;
  if(!keep)$('.close',drawer)?.focus({preventScroll:true});
 }
-function exit(){if(drawer.open)drawer.close();dismissMenu();if(!offline&&location.search.includes('product='))history.replaceState(null,'',location.pathname+location.hash)}
+function exit(){if(drawer.open)drawer.close();if(!offline&&location.search.includes('product='))history.replaceState(null,'',location.pathname+location.hash)}
 drawer.addEventListener('close',()=>{if(!drawer.open){mode='';document.documentElement.classList.remove('locked')}});
+drawer.addEventListener('cancel',()=>{if(!offline&&location.search.includes('product='))history.replaceState(null,'',location.pathname+location.hash)});
 drawer.addEventListener('click',ev=>{
  const r=drawer.getBoundingClientRect();
  if(ev.target===drawer&&(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom))exit()
 });
+
 function mobileMenu(){
- const opts=[['category:all','Shop'],['open:match','The Match'],['open:bronze','Soft Bronze'],['category:acc',t('Accessoires','Accessories')],['category:sets','Sets'],['goto:campaign',t('Kampagne','Campaign')],['info',t('Fragen & Antworten','FAQ')],['language',en?'Deutsch / €':'English / €']];
+ const opts=[['goto:collection','Beauty'],['goto:accessories',t('Accessoires','Accessories')],['goto:sets','Sets'],['goto:campaign',t('Kampagne','Campaign')],['info',t('Fragen & Antworten','FAQ')],['language',en?'Deutsch / €':'English / €']];
  show('side menu',opts.map(([a,b])=>button(a,b,'menurow')).join('')+'<a class="menurow" data-guide href="/konzept">Brand Guide '+icon('external')+'</a>',t('Menü','Menu'));
 }
 function search(){
  show('side',`<input type="search" class="search" maxlength="60" placeholder="${t('Produkt oder Farbton suchen','Search by product or shade')}" aria-label="${t('Suchbegriff','Search term')}"><div id="results"></div>`,t('Suche','Search'));
  const input=$('.search');
  input.oninput=()=>{
- const q=input.value.trim().toLowerCase();
- const found=Object.entries(products).filter(([id,p])=>{
-  const list=isDuo(id)?['cheek','lip']:isBronze(id)?['bronze']:[];
-  const colors=list.flatMap(k=>Object.entries(shades[k]).flatMap(([s,l])=>[s,...l]));
-  const tags=isDuo(id)?'duo rouge blush wangen lippen set pocket lip cheek balm':isBronze(id)?'bronzer compact spiegel puder bronze powder mirror':'accessoires accessory';
-  const extra=p.for?products[p.for].name:'';
-  return [p.name,...p.desc,...p.copy,tags,extra,...colors].join(' ').toLowerCase().includes(q);
- });
- $('#results').innerHTML=found.map(([id,p])=>`<button class="result" data-act="searchpick:${id}">${frame(id,p.image)}<span>${p.name}<small>${t(...p.desc)}</small></span><span>${money(p.price)}</span></button>`).join('')||`<p class="note">${t('Nichts gefunden. Probiere „Satin“ oder „Bronze“.','Nothing found. Try “Satin” or “Bronze”.')}</p>`;
- };input.oninput();input.focus();
+  const q=input.value.trim().toLowerCase();
+  const matches=[...makeup,...extras,...sets].filter(id=>{
+   const p=products[id],palette=fields(id).flatMap(k=>p.opts[k].flatMap(v=>[v,...shades[k][v].slice(1)]));
+   const tags=members(id).map(m=>products[m].name+' '+products[m].sub.join(' '));
+   if(p.for)tags.push(products[p.for].name);
+   if(p.opts?.finish&&id!=='claw')tags.push('sleeve hülle tasche bag');
+   if(p.opts?.lip)tags.push('lippenbalsam rouge lip balm peptide stick duo');
+   if(p.opts?.shade)tags.push('bronzer puder powder spiegel mirror');
+   if(p.opts?.liner)tags.push('lipliner liner kontur pen');
+   if(id==='claw')tags.push('haarklammer haarspange bag charm hair');
+   return [p.name,...p.sub,...palette,...tags].join(' ').toLowerCase().includes(q);
+  });
+  $('#results').innerHTML=matches.map(id=>`<button class="result" data-act="searchpick:${id}"><span class="thumb">${photo(id,selected[id])}</span><span>${products[id].name}<small>${t(...products[id].sub)}</small></span><span>${money(products[id].price)}</span></button>`).join('')||`<p class="note">${t('Nichts gefunden. Probiere „Satin“ oder „Claw“.','Nothing found. Try “Satin” or “Claw”.')}</p>`;
+ };
+ input.oninput();input.focus();
 }
-function colorRow(cat){
- return `<fieldset class="colorrow"><legend>${{cheek:'Cheek Balm',lip:'Pocket Lip',bronze:t('Farbton','Shade')}[cat]} <span>${choice[cat]} · ${shadeName(cat,choice[cat])}</span></legend>
- <div>${Object.entries(shades[cat]).map(([s,c])=>`<button data-act="shade:${cat}:${s}" aria-pressed="${choice[cat]===s}" aria-label="${{cheek:'Cheek Balm',lip:'Pocket Lip',bronze:'Soft Bronze'}[cat]} ${s}" style="--c:${c[0]}"><i></i>${s}</button>`).join('')}</div></fieldset>`;
-}
-function pick(id,c=null,l=null,edit=-1,depth=null){
- if(!own(products,id))return;
- let pic=0;
- if(isDuo(id)&&((c&&valid('cheek',c))||(l&&valid('lip',l))))pic=products[id].gallery.indexOf('tone');
- if(isBronze(id)&&valid('bronze',depth))pic=products[id].gallery.indexOf('depth');
- Object.assign(choice,{id,cheek:valid('cheek',c)?c:'Poplin',lip:valid('lip',l)?l:'Satin',bronze:valid('bronze',depth)?depth:'Medium',pic,edit});
- detail();
-}
-function shadePreview(cat){
- const name=choice[cat],x={cheek:{Poplin:18.1,Suede:39.5,Velvet:82.6},lip:{Poplin:22.3,Suede:40.8,Satin:59.3,Velvet:77.7}};
- const image=cat==='cheek'?'rouge':'lips';
- return `<div class="shadepic ${cat}"><div class="swatchbar" style="--offset:${50-x[cat][name]*5.85}%">${img(image,(cat==='cheek'?'Cheek Balm':'Pocket Lip')+' · '+name,'',true)}</div><span class="shade-caption">${cat==='cheek'?'Cheek Balm':'Pocket Lip'}<strong>${name}</strong></span></div>`;
+const imageFor=k=>({cheek:'pairtones',lip:'pairtones',liner:'pencrop',shade:'depth',finish:choice.id==='wardrobe'?'kit':choice.id==='foldset'?'duosleeve':products[choice.id].image})[k];
+function galleryKeys(id){
+ const p=products[id];
+ const frames=[p.image,...(p.photos||[])];
+ if(p.parts)frames.push(...p.parts.map(m=>products[m].image));
+ return [...new Set([...frames,...fields(id).map(imageFor)])];
 }
 function gallery(){
- const {id,pic,bronze}=choice,p=products[id],src=p.gallery[pic];
- const depth=`<span class="depth-photo ${bronze}">${img('bronzetones','Soft Bronze · '+bronze,'',true)}<span>${bronze}</span></span>`;
- let display;
- if(src==='tone')display='<div class="tone-slide">'+shadePreview('cheek')+shadePreview('lip')+'</div>';
- else if(src==='depth')display=depth;
- else if(src.endsWith('detail'))display=frame(id,src.replace('detail',''),'big magnify',p.name,true);
- else display=frame(id,src,'big',src==='bronzetones'?'Light, Medium, Tan, Deep':p.name,true);
- return `<div class="gallery${src==='depth'?' depth-bg':''}">
-  ${display}
-  <div class="gal-arrows">${small('pic:-1','prev',t('Vorheriges Foto','Previous photo'),'round',17)}${small('pic:1','next',t('Nächstes Foto','Next photo'),'round',17)}</div>
-  <div class="pips">${p.gallery.map((im,i)=>`<button data-act="image:${i}" aria-pressed="${pic===i}" aria-label="${t('Foto','Photo')} ${i+1}"><i></i></button>`).join('')}</div>
+ const {id}=choice,keys=galleryKeys(id),key=keys[pic]||keys[0];
+ const preview=key==='kit'?t('Die vier Hüllen','The four sleeves')+' · '+choice.finish:
+  key==='wardrobe'||key==='foldset'?t('Abgebildet in Ice','Shown in Ice'):
+  key==='look'||key==='empty'?t('Abgebildet in Ice','Shown in Ice'):
+  key==='day'?t('Abgebildet in Butter','Shown in Butter'):key==='clawhair'||key==='clawbag'?t('Abgebildet in Havana','Shown in Havana'):
+  key==='depth'?choice.shade:key==='pen'?'Rosewood  /  Cocoa  /  Plum':key==='bronzetones'?'Light  /  Medium  /  Tan  /  Deep':'';
+ return `<div class="gallery g-${key}">
+ <div class="gallery-main">${photo(id,choice,key,true)}</div>
+ ${preview?`<span class="pictitle">${preview}</span>`:''}
+ ${keys.length>1?`<div class="gal-arrows">${small('pic:-1','prev',t('Vorheriges Foto','Previous photo'),'round',17)}${small('pic:1','next',t('Nächstes Foto','Next photo'),'round',17)}</div>
+  <div class="pips">${keys.map((im,i)=>`<button data-act="image:${i}" aria-pressed="${pic===i}" aria-label="${t('Foto','Photo')} ${i+1}"><i></i></button>`).join('')}</div>`:''}
  </div>`;
 }
+function colorRow(k){
+ const {id}=choice,v=choice[k],label=fieldLabel(k,id);
+ return `<fieldset class="colorrow"><legend>${label} <span>${v}</span></legend>
+ <div>${products[id].opts[k].map(s=>`<button data-act="shade:${k}:${s}" aria-pressed="${v===s}" aria-label="${label} ${s}">${swatch(k,s)}<span>${s}</span></button>`).join('')}</div></fieldset>`;
+}
+function pick(id,source={},editAt=-1,focus=''){
+ if(!own(products,id))return;
+ choice=initial(id,source);edit=editAt;
+ const key=focus&&fields(id).includes(focus)?imageFor(focus):null;
+ pic=key?Math.max(0,galleryKeys(id).indexOf(key)):0;
+ detail();
+}
 function detail(keep=false){
- const {id,cheek,lip,edit,bronze}=choice,p=products[id];
- const duo=isDuo(id),powder=isBronze(id),isSet=!!sets[id];
- const target=duo?'foldset':'bronzeset', base=sets[target][0], addon=sets[target][1];
- const extra=products[target].price-products[base].price;
- const preview=duo?`<span style="--a:${shades.cheek[cheek][0]};--b:${shades.lip[lip][0]}" class="pairdot"></span>${cheek} × ${lip}`:powder?`<span class="pairdot" style="background:${shades.bronze[bronze][0]}"></span>${bronze}`:'';
- const accessoryNote=p.for?(id==='loop'?t('Lederschlaufe ohne Clip. Der Clip liegt jedem Match Duo bei.','Leather loop only. The clip comes with every Match duo.'):id==='brush'?t('Ein Pinsel mit Kappe. Soft Bronze ist separat erhältlich.','One brush with cap. Soft Bronze is sold separately.'):t('Du erhältst die Hülle ohne Make-up.','Sleeve only. Make-up sold separately.')):'';
- const related=p.for==='match'?'match':'bronze';
+ const {id}=choice,p=products[id],set=!!p.parts;
+ const extra=p.note?t(...p.note):p.for?t('Du erhältst die Hülle ohne Beauty-Produkt.','Sleeve only. Beauty product sold separately.'):'';
+ const contents=set?`<details class="contents"><summary>${t('Im Set','In the set')} · ${p.parts.length} ${t('Produkte','products')}${icon('add',16)}</summary><ul>${p.parts.map(k=>`<li>${products[k].name} <span>${money(products[k].price)}</span></li>`).join('')}</ul></details>`:'';
+ let extrasHTML='';
+ if(edit<0&&(p.related||p.for)){
+  const related=p.related||[p.for];
+  extrasHTML=`<div class="complements"><p>${t('Passt dazu','Pairs well with')}</p>${related.map(k=>`<button data-act="companion:${k}">${products[k].name} ${icon('external',12)}</button>`).join('')}</div>`;
+ }
  show('product',`${xButton()}${gallery()}<div class="panel-info">
-  <div class="micro">+1 Beauty &nbsp; / &nbsp; ${p.for?t('Accessoires','Accessories'):'Drop 01'}</div>
-  <div class="product-title"><h2 id="panelTitle">${p.name}</h2><span>${money(p.price)}</span></div>
-  ${p.for?`<div class="compat">${t('Für ','For ')}${products[p.for].name} &nbsp;·&nbsp; ${t(...p.desc)}</div>`:''}
-  <p class="copy">${t(...p.copy)}</p>
-  ${isSet?`<div class="saving">${money(saveFor(id))} ${t('Preisvorteil gegenüber dem Einzelkauf','less than buying separately')}</div>`:''}
-  ${duo?colorRow('cheek')+colorRow('lip'):powder?colorRow('bronze'):`<p class="copy note">${accessoryNote}</p>`}
-  ${duo||powder?`<button class="upgrade" data-act="upgrade" aria-pressed="${isSet}">${img(products[addon].image,'')}<span>${duo?t('Mit Fold Duo in Ice','Add Fold Duo in Ice'):t('Mit Pocket Brush','Add Pocket Brush')}<small>${isSet?t('Im Set enthalten','Included in this set'):'+'+money(extra)}</small></span><span class="check">${isSet?icon('check',16):''}</span></button>`:''}
-  <div class="product-actions">
-  <button class="primary" data-act="add">${edit<0?t('In die Tasche','Add to bag'):t('Auswahl übernehmen','Update selection')}<span>${money(p.price*(edit<0?1:bag[edit].quantity))}</span></button>
-  ${edit>=0?`<button data-act="bag" class="underline">${t('Zurück zur Tasche','Back to bag')}</button>`:''}
-  </div>
-  ${p.for?button('open:'+related,products[related].name+' '+t('ansehen','details'),'linebtn'):`<div class="chosenrow"><div class="chosen">${preview}</div><button class="share" data-act="share">${icon('share',17)} ${t('Look teilen','Share look')}</button></div>`}
-  ${p.for?'':`<button class="related" data-act="browse:${base}">${t('Passende Accessoires','Matching accessories')} ${icon('right',17)}</button>`}
-  <div class="fineprint">${t('Vorschau · Preise und Farben sind Entwürfe. Noch kein Verkauf.','Preview · Colours and prices are indicative. Not yet for sale.')}</div></div>`,null,keep);
+ <div class="eyebrow">${set?'Sets':p.for||id==='claw'?t('Accessoires','Accessories'):'Beauty'}</div>
+ <div class="product-title"><h2 id="panelTitle">${p.name}</h2><span>${money(p.price)}</span></div>
+ <div class="subtitle">${t(...p.sub)}</div>
+ <p class="copy">${t(...p.copy)}</p>
+ ${set?`<p class="saving">${money(sumParts(id)-p.price)} ${t('Preisvorteil gegenüber dem Einzelkauf','less than buying separately')}</p>${contents}`:`<p class="note">${extra}</p>`}
+ ${fields(id).map(colorRow).join('')}
+ <div class="product-actions">
+ <button class="primary" data-act="add">${edit<0?t('In die Tasche','Add to bag'):t('Auswahl übernehmen','Update selection')}<span>${money(p.price*(edit<0?1:bag[edit].quantity))}</span></button>
+ </div>
+ <div class="action-links">${edit>=0?`<button data-act="bag" class="underline">${t('Zurück zur Tasche','Back to bag')}</button>`:`<button data-act="share">${icon('share',15)} ${t('Teilen','Share')}</button>`}
+ <small>${t('Vorschau · Noch kein Verkauf','Preview · Not yet for sale')}</small></div>
+ ${extrasHTML}</div>`,null,keep);
 }
 function refreshBag(){local.write('bag',bag);$('.count').textContent='('+totalQty()+')'}
 function add(){
- const {id,cheek,lip,edit}=choice;
- const entry=makeItem(id,cheek,lip,edit<0?1:bag[edit].quantity,choice.bronze);
- const twin=bag.find((v,i)=>i!==edit&&v.id===entry.id&&v.cheek===entry.cheek&&v.lip===entry.lip&&v.shade===entry.shade);
+ const entry=lineItem(choice,edit<0?1:bag[edit].quantity);
+ const twin=bag.find((v,i)=>i!==edit&&same(v,entry));
  if(twin){twin.quantity=Math.min(99,twin.quantity+entry.quantity);if(edit>=0)bag.splice(edit,1)}
  else if(edit>=0)bag[edit]=entry;
  else bag.push(entry);
  refreshBag();cart()
 }
-const colors=i=>[i.cheek?'Cheek Balm · '+i.cheek:'',i.lip?'Pocket Lip · '+i.lip:'',isDuo(i.id)?t('Clip inklusive','Clip included'):'',i.shade?'Soft Bronze · '+i.shade:'',i.id==='foldset'?'Fold Duo · Ice':i.id==='bronzeset'?'Pocket Brush':products[i.id].for?t(...products[i.id].desc):''].filter(Boolean);
+function colors(row){
+ return fields(row.id).map(k=>fieldLabel(k,row.id)+' · '+row[k]);
+}
 function cart(keep=false){
  const title=t('Deine Tasche','Your bag')+' ('+totalQty()+')';
- if(!bag.length) return show('side',`<div class="empty">${img('hand','The Match')}<p>${t('Deine Tasche ist noch leer.','Your bag is empty.')}</p>${button('category:all',t('Kollektion entdecken','Discover the collection'))}</div>`,title);
+ if(!bag.length) return show('side',`<div class="empty">${img('clawbag','The Claw')}<p>${t('Deine Tasche ist noch leer.','Your bag is empty.')}</p>${button('goto:collection',t('Kollektion entdecken','Discover the collection'))}</div>`,title);
  const rows=bag.map((item,k)=>{
  const p=products[item.id];
- return `<article class="order-item">${frame(item.id,p.image,'thumb',p.name)}
+ return `<article class="order-item"><span class="thumb">${photo(item.id,item,item.id==='bronze'?'depth':item.finish!=='Ice'&&item.id==='wardrobe'?'kit':item.finish!=='Ice'&&item.id==='foldset'?'duosleeve':p.image)}</span>
   <div class="order-info"><div class="order-name"><span>${p.name}</span>${money(p.price*item.quantity)}</div>
   <p>${colors(item).join('<br>')}</p><div class="controls"><div class="stepper">
   ${small('minus:'+k,'minus',t('Menge reduzieren','Decrease quantity'),'',14)}<span>${item.quantity}</span>${small('plus:'+k,'add',t('Menge erhöhen','Increase quantity'),'',14)}</div>
-  ${!p.for?`<button class="underline" data-act="change:${k}">${t('Ändern','Edit')}</button>`:''}
+  ${p.opts?`<button class="underline" data-act="change:${k}">${t('Ändern','Edit')}</button>`:''}
   <button class="underline" data-act="remove:${k}">${t('Entfernen','Remove')}</button></div></div></article>`
  }).join('');
- const upgradeAt=bag.findIndex(v=>v.id==='match'||v.id==='bronze');
- const offer=bag[upgradeAt]?.id==='match'?'foldset':'bronzeset', [base,addon]=sets[offer];
  const options=waitlist?button('signup',t('Zum Launch vormerken','Join the waitlist')):button('download',t('Auswahl herunterladen','Download selection'));
- show('side',`<div class="orders">${rows}</div>
- ${upgradeAt>-1?`<button class="upgrade" data-act="bundleadd:${upgradeAt}">${img(products[addon].image,'')}<span>${products[offer].name} · ${products[addon].name}<small>+${money(products[offer].price-products[base].price)} ${t('pro Set','per set')}</small></span>${icon('add',18)}</button>`:''}
- <div class="total"><div>${t('Zwischensumme','Subtotal')} <span>${money(totalPrice())}</span></div>
+ show('side',`<div class="orders">${rows}</div><div class="total"><div>${t('Zwischensumme','Subtotal')} <span>${money(totalPrice())}</span></div>
  <p>${t('Vorschau · Du kannst deine Auswahl speichern. Es wird keine Bestellung ausgelöst.','Preview · Save your selection. No order will be placed.')}</p>
- ${options}<button data-act="category:all" class="underline">${t('Weiter entdecken','Keep exploring')}</button></div>`,title,keep)
+ ${options}<button data-act="goto:collection" class="underline">${t('Weiter entdecken','Keep exploring')}</button></div>`,title,keep)
 }
 function download(){
  const pack=bag.map(v=>v.quantity+' × '+products[v.id].name+'    '+money(products[v.id].price*v.quantity)+'\n'+colors(v).join('\n')).join('\n\n');
  const file='+1 BEAUTY   /   DROP 01\n\n'+pack+'\n\n'+t('Gesamt','Total')+'     '+money(totalPrice())+'\n\n'+t('Persönliche Auswahl · Vorschau ohne Bestellung','Personal selection · Preview only, no order placed');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+file],{type:'text/plain;charset=utf-8'}));a.download='Plus_One_My_Match.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+file],{type:'text/plain;charset=utf-8'}));a.download='Plus_One_Selection.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 async function share(trigger){
- const {id,cheek,lip,bronze}=choice;
- const text='+1 BEAUTY · '+products[id].name+' — '+(isDuo(id)?'Cheek Balm '+cheek+' × Pocket Lip '+lip:bronze);
- const link=offline?'':location.origin+'/?'+new URLSearchParams(isDuo(id)?{product:id,cheek,lip}:{product:id,shade:bronze});
+ const {id,...opts}=choice;
+ const text='+1 BEAUTY · '+products[id].name+' '+Object.values(opts).join(' / ');
+ const link=offline?'':location.origin+'/?'+new URLSearchParams({product:id,...opts});
  if(navigator.share){try{await navigator.share(link?{text,url:link}:{text});return}catch(err){if(err.name==='AbortError')return}}
  let ok=false;
  try{await navigator.clipboard.writeText(link||text);ok=true}catch{const tmp=document.createElement('textarea');tmp.value=link||text;drawer.append(tmp);tmp.select();ok=document.execCommand('copy');tmp.remove()}
@@ -343,14 +379,15 @@ function signup(){
  }
 }
 
+
 function info(key){
  const faq=[
-  [t('Was gehört zum Match?','What is in The Match?'),t('Ein Cheek Balm, ein Pocket Lip und ein abnehmbarer Clip. Du wählst die beiden Farben selbst.','One Cheek Balm, one Pocket Lip and a detachable clip. Pick both shades yourself.')],
-
-  [t('Gibt es die Sticks einzeln?','Can I buy a single stick?'),t('Cheek Balm und Pocket Lip gibt es ausschließlich als Duo. Du kannst beide Farben frei kombinieren. Die Hüllen bekommst du separat.','Cheek Balm and Pocket Lip are available only as a duo. Mix and match the shades as you like. Sleeves are sold separately.')],
-  [t('Was passt zu meinem Produkt?','Which accessories fit?'),t('Fold Duo, Cuff und Tint nehmen das geschlossene Match ohne Clip auf. Für The Loop brauchst du den mitgelieferten Clip. Fold Compact passt zur Spiegeldose von Soft Bronze. Die Pocket Brush ist der dazugehörige Pinsel.','Fold Duo, Cuff and Tint hold The Match with the clip removed. The Loop works with the included clip. Fold Compact holds the Soft Bronze compact. Pocket Brush is its matching brush.')],
-  [t('Was ist in den Sets?','What is in the sets?'),t('Das Fold Set kombiniert The Match samt Clip mit dem Fold Duo in Ice. Das Bronze Set enthält Soft Bronze in deinem Farbton und die Pocket Brush.','The Fold Set pairs The Match and clip with Fold Duo in Ice. The Bronze Set pairs Soft Bronze in your shade with Pocket Brush.')],
-  [t('Kann ich bereits bestellen?','Can I order now?'),t('Dies ist die Vorschau auf die erste Kollektion. Du kannst dein Set konfigurieren und die Auswahl speichern. Farben und Preise sind vorläufig.','This is a preview of the first collection. Build your set and save your selection. Shades and prices are provisional.')]];
+  [t('Was gehört zu The Match?','What is in The Match?'),t('Ein Creme-Blush und ein getönter Peptid-Lippenbalsam. Beide Farben wählst du frei. Die Sticks gibt es nur als Duo.','A cream blush and a tinted peptide lip balm. You choose both shades. The two sticks always come as a duo.')],
+  [t('Ist der Brusttaschenclip dabei?','Is the pocket clip included?'),t('The Clip ist ein eigenes Accessoire für 16 €. Er ist in keinem Set enthalten. The Loop benötigt diesen Clip. Die Hüllen haben einen eigenen Ring.','The Clip is a separate €16 accessory. No set includes it. The Loop requires it. Each sleeve has its own ring.')],
+  [t('Welche Hülle passt?','Which sleeve fits?'),t('Für The Match gibt es Fold Duo, Cuff und Tint Pocket. Die Creme passt in Fold Cream, der Lip Pen in Fold Pen und Soft Bronze in Fold Compact. Schiebe das geschlossene Produkt hinein.','The Match fits Fold Duo, Cuff and Tint Pocket. Use Fold Cream for your cream, Fold Pen for the liner and Fold Compact for your bronzer. Slip the closed product inside.')],
+  [t('Kann ich die Haarklammer an der Tasche tragen?','Can I wear the claw on my bag?'),t('Ja. The Claw hat eine eigene kurze Lederlasche mit Ring. Vor dem Einsetzen ins Haar nimmst du die Lasche ab.','Yes. The Claw comes with its own short leather tab and ring. Remove the tab before putting the claw in your hair.')],
+  [t('Was ist in The Wardrobe?','What comes in The Wardrobe?'),t('The Match, Wake Me Up Cream, Lip Pen, Soft Bronze, Pocket Brush und vier passende Lederhüllen in einer gemeinsamen Farbe.','The Match, Wake Me Up Cream, Lip Pen, Soft Bronze, Pocket Brush and four matching sleeves in a single colour.')],
+  [t('Kann ich bestellen?','Can I order?'),t('Du siehst eine Designvorschau. Du kannst Produkte kombinieren, die Auswahl teilen und speichern. Produkte, Rezepturen und Preise sind Entwürfe. Der Verkauf hat noch nicht begonnen.','This is a design preview. Build, share and save your selection. Products, formulas and prices are provisional. Sales have not started yet.')]];
  if(key==='info')show('side',faq.map(([q,a])=>`<details><summary>${q} ${icon('add',18)}</summary><p>${a}</p></details>`).join(''),t('Fragen & Antworten','FAQ'));
  if(key==='privacy')show('side',`<p>${t('Deine Tasche und deine Sprache werden in diesem Browser gespeichert. Du kannst beides hier löschen.','Your bag and language are stored in this browser. You can erase both here.')}</p>
  <p>${waitlist?t('Bei der Anmeldung speichern wir die E-Mail-Adresse, den Zeitpunkt, die Einwilligung und deine erste Auswahl für die einmalige Launch-Benachrichtigung.','When you sign up we store your email, timestamp, consent and first selection for the one-time launch notification.'):t('Die Gästeliste ist in dieser Vorschau deaktiviert. Es gibt keinen Bezahlvorgang.','Sign-ups are off in this preview. It does not accept payments.')}</p>
@@ -360,84 +397,79 @@ function info(key){
  <p>${t('Eine Einladung mit Begleitung. Wer ist die erste Person, der du den Screenshot schickst? +1 ist das Make-up für diese Abende. Zwei Sticks, die zusammen unseren Namen tragen. Ein kleiner Spiegel zum Nachschminken.','An invitation for two. Who gets the screenshot first? +1 is makeup for those nights. Two sticks that spell our name together. A little mirror for touch-ups.')}</p><p>${t('Die Kampagnenmotive mit Caro Daur sind KI-generierte Entwürfe. Die Produktbilder zeigen Designstudien.','The Caro Daur campaign images are AI-generated concepts. Product images show design studies.')}</p>${button('goto:campaign',t('Zur Kampagne','Explore campaign'))}`,t('Über +1','About +1'));
 }
 function goTo(anchor){exit();requestAnimationFrame(()=>document.getElementById(anchor)?.scrollIntoView())}
+
 function deep(q){
  const p=new URLSearchParams(q);
- const id=p.get('product');
- if(id==='lip'||id==='cheek')pick('match',p.get('cheek'),p.get('lip'));
- else if(own(products,id))pick(id,p.get('cheek'),p.get('lip'),-1,p.get('shade'));
+ let id=p.get('product');
+ if(id==='cheek'||id==='lip')id='match';
+ if(!own(products,id))return;
+ const src={};for(const k of fields(id))src[k]=p.get(k);
+ const focus=src.finish&&src.finish!=='Ice'&&['foldset','wardrobe'].includes(id)?'finish':id==='match'&&(src.cheek||src.lip)?'cheek':id==='bronze'&&src.shade?'shade':id==='pen'&&src.liner?'liner':'';
+ pick(id,src,-1,focus);
 }
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape')dismissMenu();
- if(drawer.open&&mode==='product'&&['ArrowLeft','ArrowRight'].includes(e.key))clickAction('pic:'+(e.key==='ArrowRight'?'1':'-1'));
-});
+function changePicture(at){
+ const frame=$('.gallery');if(!frame)return;
+ const count=galleryKeys(choice.id).length;pic=(at+count)%count;
+ frame.outerHTML=gallery();
+}
 function clickAction(act,trigger){
- const [a,x,y]=act.split(':'),k=+x;
+ const [a,x,y,z]=act.split(':'),k=+x;
  switch(a){
-  case 'shop':shopmenu();break;
   case 'close':exit();break;
   case 'menu':mobileMenu();break;
   case 'search':search();break;
   case 'searchpick':{
-    const q=$('.search').value.toLowerCase().trim();
-    const find=category=>q?Object.keys(shades[category]).find(n=>n.toLowerCase().includes(q)||shadeName(category,n).toLowerCase().includes(q)):null;
-    pick(x,find('cheek'),find('lip'),-1,find('bronze'));break;
+    const q=$('.search').value.toLowerCase().trim(),opts={};
+    for(const f of fields(x)){
+     const found=products[x].opts[f].find(v=>v.toLowerCase()===q);
+     if(found)opts[f]=found;
+    }
+    pick(x,opts,-1,Object.keys(opts)[0]);break;
   }
-  case 'slide':slide=(slide+k+4)%4;hero();break;
-  case 'story':case 'time':campaign=a==='time'?k:(campaign+k+3)%3;campaignSection();break;
   case 'language':exit();en=!en;local.write('language',en?'en':'de');render();break;
-  case 'category':
-   if(x==='acc'){accessFilter='all';accessoriesSection();goTo('accessories')}
-   else{filter=x;collection();goTo('collection')}break;
-  case 'filter':filter=x;collection();break;
-  case 'browse':case 'compatible':accessFilter=x;accessoriesSection();if(a==='browse')goTo('accessories');break;
-  case 'goto':goTo(x);break;
-  case 'depth':pick(x,null,null,-1,y);break;
-  case 'open':pick(x);break;
-  case 'look':pick('match',...looks[k]);break;
-  case 'pic':case 'image':{
-   const n=products[choice.id].gallery.length;
-   choice.pic=a==='image'?k:(choice.pic+k+n)%n;
-   $('.gallery').outerHTML=gallery();break;
-  }
-  case 'upgrade':{
-   const duo=isDuo(choice.id), showColor=products[choice.id].gallery[choice.pic];
-   choice.id=sets[choice.id]?sets[choice.id][0]:duo?'foldset':'bronzeset';
-   choice.pic=['tone','depth'].includes(showColor)?products[choice.id].gallery.indexOf(showColor):0;
-   detail(true);break;
+  case 'goto':if(x==='accessories'){filter='all';accessoriesSection()}goTo(x);break;
+  case 'filter':filter=x;accessoriesSection();break;
+  case 'time':case 'story':campaign=a==='time'?k:(campaign+k+3)%3;campaignSection();break;
+  case 'open':pick(x,selected[x]);break;
+  case 'companion':pick(x,choice);break;
+  case 'look':pick('match',{cheek:looks[k][0],lip:looks[k][1]},-1,'cheek');break;
+  case 'swatch':{
+   selected[x][y]=z;
+   const box=trigger.closest('.card');
+   box.outerHTML=tile(x);
+   if(x==='pen')$('.tile',document.querySelector('[data-id="pen"]')).innerHTML=photo(x,selected[x],'pencrop',true)+'<span class="quick">'+icon('add',19)+'</span>';
+   break;
   }
   case 'shade':{
-    choice[x]=y;
-    choice.pic=products[choice.id].gallery.indexOf(x==='bronze'?'depth':'tone');
-    detail(true);break;
+    choice[x]=y;pic=Math.max(0,galleryKeys(choice.id).indexOf(imageFor(x)));detail(true);break;
   }
+  case 'pic':changePicture(pic+k);break;
+  case 'image':changePicture(k);break;
   case 'add':add();break;
   case 'bag':cart();break;
-  case 'change':pick(bag[k].id,bag[k].cheek,bag[k].lip,k,bag[k].shade);break;
+  case 'change':pick(bag[k].id,bag[k],k);break;
   case 'remove':bag.splice(k,1);refreshBag();cart(true);break;
   case 'minus':case 'plus':bag[k].quantity=Math.min(99,bag[k].quantity+(a==='plus'?1:-1));if(!bag[k].quantity)bag.splice(k,1);refreshBag();cart(true);break;
-  case 'bundleadd':{
-    const b=bag[k];Object.assign(choice,{id:b.id==='match'?'foldset':'bronzeset',cheek:b.cheek,lip:b.lip,bronze:b.shade,edit:k});add();break;
-  }
   case 'share':share(trigger);break;
   case 'download':download();break;
   case 'signup':signup();break;
   case 'erase':try{localStorage.removeItem('plusone-bag');localStorage.removeItem('plusone-language')}catch{}bag=[];en=false;exit();render();break;
   case 'info':case 'about':case 'privacy':info(a);break;
  }
- 
- if(trigger&&!trigger.isConnected&&trigger.tagName==='BUTTON'&&['pic','shade','filter','compatible','time','slide','story','image','upgrade','plus','minus'].includes(a)){
-   const newEl=$(`[data-act="${act}"]`,drawer.open?drawer:document);newEl?.focus({preventScroll:true})
+ if(trigger&&!trigger.isConnected&&trigger.tagName==='BUTTON'&&['pic','shade','filter','time','story','image','swatch','plus','minus'].includes(a)){
+   const newEl=$('[data-act="'+act+'"]',drawer.open?drawer:document);newEl?.focus({preventScroll:true})
  }
 }
+document.addEventListener('keydown',e=>{
+ if(drawer.open&&mode==='product'&&['ArrowLeft','ArrowRight'].includes(e.key))clickAction('pic:'+(e.key==='ArrowRight'?'1':'-1'));
+});
 document.addEventListener('click',ev=>{
- const trigger=ev.target.closest('[data-act]');
- if(!ev.target.closest('#shoplist,.shop-toggle'))dismissMenu();
- if(trigger)clickAction(trigger.dataset.act,trigger);
+ const trigger=ev.target.closest('[data-act]');if(trigger)clickAction(trigger.dataset.act,trigger);
 });
 let touch;
 document.addEventListener('touchstart',ev=>{
- const el=ev.target.closest('.hero,.gallery,.campaign .photo');
- if(el&&!ev.target.closest('button'))touch={x:ev.touches[0].clientX,y:ev.touches[0].clientY,what:el.matches('.hero')?'slide':(el.matches('.gallery')?'pic':'story')};
+ const el=ev.target.closest('.gallery,.campaign-photo');
+ if(el&&!ev.target.closest('button'))touch={x:ev.touches[0].clientX,y:ev.touches[0].clientY,what:el.matches('.gallery')?'pic':'story'};
 },{passive:true});
 document.addEventListener('touchend',ev=>{
  if(!touch)return;const x=ev.changedTouches[0].clientX-touch.x,y=ev.changedTouches[0].clientY-touch.y;
@@ -455,5 +487,6 @@ deep(location.search);
 if(!offline){
  fetch('/api/config').then(r=>r.json()).then(data=>{waitlist=data.waitlistEnabled===true;if(drawer.open&&$('.orders'))cart(true)}).catch(()=>{});
 }
+
 
 

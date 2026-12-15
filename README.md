@@ -1,14 +1,15 @@
-# +1 Beauty · Drop 01
+# +1 Beauty by Caro Daur
 
-Zweisprachige Boutique für The Match und Soft Bronze mit einem deutschsprachigen Markenbuch. Vier Kampagnenmotive orientieren sich an den freigegebenen Porträtvorlagen. Die Originalfotos sind nicht Teil des Projekts. Die Seite dient als öffentliche Designvorschau. Die Motive mit Caro Daur sind KI-generierte Kampagnenentwürfe. Die Packshots sind Konzeptbilder. Es gibt keinen Verkauf, keine Bezahlung und keinen Versand.
+Die zweisprachige Boutique und das deutschsprachige Markenbuch sind eine öffentliche Designvorschau. Die Kampagnenmotive und Produktbilder sind KI-Entwürfe. Originalporträts sind im Projekt nicht enthalten. Die Preise und Rezepturen sind Vorschläge. Der Shop verarbeitet keine Käufe, Zahlungen oder Versandaufträge.
 
-## Angebot
+## Drop 01
 
-- The Match kostet 55 € und enthält immer Cheek Balm, Pocket Lip und Clip. Drei Wangenfarben und vier Lippenfarben ergeben zwölf frei kombinierbare Duos. Links zu früheren Einzelartikeln öffnen die Farbauswahl des Duos. Die Vorschau ignoriert alte Einzelsticks in der Tasche.
-- Soft Bronze kostet 36 € und bietet vier Farbtiefen von Light bis Deep. Der Parameter `?product=bronze&shade=Tan` öffnet Tan direkt.
-- Zum Duo passen Fold Duo, Cuff, Tint und The Loop. Für den Bronzer gibt es Fold Compact und Pocket Brush. Alle sechs Accessoires sind separat verfügbar.
-- The Fold Set kombiniert Duo und Fold Duo für 99 €. The Bronze Set kombiniert Soft Bronze mit der Pocket Brush für 55 €.
-- Die Links `/#accessories` und `/konzept#accessoires` führen zur jeweiligen Auswahl. Der Server akzeptiert für die optionale Gästeliste ausschließlich Angebote aus diesem Sortiment.
+- The Match kostet 55 €. Ein Creme-Blush und ein getönter Peptid-Lippenbalsam bilden zusammen ein Duo. Drei Blushtöne und vier Lippenfarben ergeben zwölf Kombinationen. Links zu früheren Einzelartikeln öffnen das Duo.
+- Lip Pen für 22 € gibt es in drei Konturtönen. Wake Me Up Cream für 42 € enthält 30 ml. Soft Bronze für 36 € gibt es in vier Farbtiefen von Light bis Deep.
+- Fold Duo, Fold Pen, Fold Cream und Fold Compact gibt es in Ice, Bordeaux und Ink. Fold Compact bietet zusätzlich Butter. Tint Pocket und Cuff sind alternative Hüllen für The Match.
+- The Claw ist eine Haarklammer mit abnehmbarer Schlaufe für den Taschenhenkel. Dazu kommen Pocket Brush, The Clip und die passende Lederschlaufe The Loop. The Clip wird ausschließlich separat angeboten.
+- The Fold Set kostet 99 €, The Bronze Set 55 € und The Lip Set 69 €. The Full Set enthält alle vier Kosmetikprodukte für 139 €. The Wardrobe für 319 € ergänzt sie um vier Fold-Hüllen in einer gemeinsamen Farbe und die Pocket Brush. Die Einzelpreise ergeben zusammen 365 €.
+- `/#accessories`, `/#sets` und `/konzept#accessoires` führen zur jeweiligen Auswahl. Beispiele für direkte Produktlinks sind `/?product=wardrobe&finish=Ink`, `/?product=tint&finish=Havana` und `/?product=claw&finish=Havana`.
 
 ## Lokal starten
 
