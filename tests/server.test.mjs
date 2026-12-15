@@ -60,17 +60,50 @@ test('demo mode, page routing and asset caching', async t => {
   await assert.rejects(readdir(dir), { code: 'ENOENT' });
 });
 
+test('only paired sticks, valid bronzer shades and launch accessories are accepted', async t => {
+  const { post, dir } = await fixture(t, true);
+  const submit = items => post({ email: 'selection@example.com', consent: true, items });
+  const invalid = [
+    { id: 'cheek', cheek: 'Poplin' }, { id: 'lip', lip: 'Satin' },
+    { id: 'match', cheek: 'Suede' }, { id: 'match', lip: 'Satin' },
+    { id: 'foldset', cheek: 'Velvet' }, { id: 'foldset', lip: 'Velvet' },
+    { id: 'match', cheek: 'Satin', lip: 'Poplin' },
+    { id: 'foldset', cheek: 'Suede', lip: 'Medium' },
+    { id: 'bronze' }, { id: 'bronze', shade: 'Velvet' },
+    { id: 'bronzeset', shade: null }, { id: 'bronzeset', shade: 'Fair' },
+    { id: 'carryset', cheek: 'Suede', lip: 'Satin' }
+  ];
+  for (const item of invalid) {
+    const res = await submit([{ id: 'fold' }, item]);
+    assert.equal(res.status, 400, JSON.stringify(item));
+  }
+  assert.deepEqual(await readdir(dir), []);
+  const duos = ['match', 'foldset'].flatMap(id =>
+    ['Poplin', 'Suede', 'Velvet'].flatMap(cheek =>
+      ['Poplin', 'Suede', 'Velvet', 'Satin'].map(lip => ({ id, cheek, lip }))));
+  const bronzers = ['bronze', 'bronzeset'].flatMap(id =>
+    ['Light', 'Medium', 'Tan', 'Deep'].map(shade => ({ id, shade })));
+  const extras = ['fold', 'cuff', 'tint', 'compact', 'brush', 'loop'].map(id => ({ id }));
+  const valid = [...duos, ...bronzers, ...extras];
+  assert.equal((await submit(valid)).status, 200);
+  const [name] = await readdir(dir);
+  const saved = JSON.parse(await readFile(join(dir, name), 'utf8'));
+  assert.deepEqual(saved.items, valid.map(({ id, cheek, lip, shade }) => ({
+    id, cheek: cheek?.toLowerCase() ?? null, lip: lip?.toLowerCase() ?? null, quantity: 1,
+    ...(shade ? { shade: shade.toLowerCase() } : {})
+  })));
+});
+
 test('opt-in waitlist validates and atomically deduplicates all submissions', async t => {
   const { send, post, dir } = await fixture(t, true);
   assert.deepEqual(await (await send('/api/config')).json(), { waitlistEnabled: true });
   const valid = { email: ' Test@Example.COM ', consent: true, items: [
     { id: 'match', cheek: 'Velvet', lip: 'Satin', quantity: 1, ignored: 'unused' },
-    { id: 'lip', lip: 'Poplin', quantity: 2 },
+    { id: 'bronze', shade: ' Medium ', quantity: 2 },
     { id: 'fold', quantity: 1 },
   ] };
   assert.equal((await post({ ...valid, consent: false })).status, 400);
   assert.equal((await post({ ...valid, email: 'not-an-email' })).status, 400);
-  assert.equal((await post({ ...valid, items: [{ id: 'cheek', cheek: 'Satin' }] })).status, 400);
   assert.equal((await post({ ...valid, items: [{ id: 'fold', quantity: -1 }] })).status, 400);
   assert.equal((await post({ ...valid, items: [{ id: 'unknown' }] })).status, 400);
   assert.equal((await post('{')).status, 400);
@@ -89,7 +122,7 @@ test('opt-in waitlist validates and atomically deduplicates all submissions', as
   assert.equal(lead.consent, true);
   assert.ok(Date.parse(lead.createdAt));
   assert.deepEqual(lead.items[0], { id: 'match', cheek: 'velvet', lip: 'satin', quantity: 1 });
-  assert.equal(lead.items[1].quantity, 2);
+  assert.deepEqual(lead.items[1], { id: 'bronze', cheek: null, lip: null, quantity: 2, shade: 'medium' });
   assert.equal(lead.items[2].id, 'fold');
   assert.equal((await send('/waitlist/' + files[0])).status, 404);
 });

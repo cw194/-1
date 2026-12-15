@@ -33,9 +33,10 @@ async function initWaitlist() {
 }
 const store = await initWaitlist();
 
-const productIds = new Set(['match', 'foldset', 'cheek', 'lip', 'fold']);
+const accessories = new Set(['fold', 'cuff', 'tint', 'compact', 'brush', 'loop']);
 const cheekColors = new Set(['poplin', 'suede', 'velvet']);
 const lipColors = new Set([...cheekColors, 'satin']);
+const bronzeShades = new Set(['light', 'medium', 'tan', 'deep']);
 function normalize(input) {
   if (!input || input.consent !== true || typeof input.email !== 'string') return;
   const email = input.email.trim().toLowerCase();
@@ -45,14 +46,19 @@ function normalize(input) {
   if (!Array.isArray(items) || items.length > 48) return;
   const selected = [];
   for (const item of items) {
-    if (!productIds.has(item?.id)) return;
+    if (!item || typeof item !== 'object') return;
     const { id, quantity = 1 } = item;
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) return;
-    const duo = id === 'match' || id === 'foldset';
-    const cheek = duo || id === 'cheek' ? shade(item.cheek) : null;
-    const lip = duo || id === 'lip' ? shade(item.lip) : null;
-    if ((cheek !== null && !cheekColors.has(cheek)) || (lip !== null && !lipColors.has(lip))) return;
-    selected.push({ id, cheek, lip, quantity });
+    const row = { id, cheek: null, lip: null, quantity };
+    if (id === 'match' || id === 'foldset') {
+      row.cheek = shade(item.cheek);
+      row.lip = shade(item.lip);
+      if (!cheekColors.has(row.cheek) || !lipColors.has(row.lip)) return;
+    } else if (id === 'bronze' || id === 'bronzeset') {
+      row.shade = shade(item.shade);
+      if (!bronzeShades.has(row.shade)) return;
+    } else if (!accessories.has(id)) return;
+    selected.push(row);
   }
   return { email, consent: true, createdAt: new Date().toISOString(), items: selected };
 }

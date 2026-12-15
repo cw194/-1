@@ -1,6 +1,14 @@
 # +1 Beauty · Drop 01
 
-Zweisprachige Kollektion mit sieben Farbvarianten, zwölf Kombinationen und einer deutschsprachigen Markenseite. Die Seite dient als öffentliche Designvorschau. Die Motive mit Caro Daur sind KI-generierte Kampagnenentwürfe. Die Packshots sind Konzeptbilder. Es gibt keinen Verkauf, keine Bezahlung und keinen Versand.
+Zweisprachige Boutique für The Match und Soft Bronze mit einem deutschsprachigen Markenbuch. Vier Kampagnenmotive orientieren sich an den freigegebenen Porträtvorlagen. Die Originalfotos sind nicht Teil des Projekts. Die Seite dient als öffentliche Designvorschau. Die Motive mit Caro Daur sind KI-generierte Kampagnenentwürfe. Die Packshots sind Konzeptbilder. Es gibt keinen Verkauf, keine Bezahlung und keinen Versand.
+
+## Angebot
+
+- The Match kostet 55 € und enthält immer Cheek Balm, Pocket Lip und Clip. Drei Wangenfarben und vier Lippenfarben ergeben zwölf frei kombinierbare Duos. Links zu früheren Einzelartikeln öffnen die Farbauswahl des Duos. Die Vorschau ignoriert alte Einzelsticks in der Tasche.
+- Soft Bronze kostet 36 € und bietet vier Farbtiefen von Light bis Deep. Der Parameter `?product=bronze&shade=Tan` öffnet Tan direkt.
+- Zum Duo passen Fold Duo, Cuff, Tint und The Loop. Für den Bronzer gibt es Fold Compact und Pocket Brush. Alle sechs Accessoires sind separat verfügbar.
+- The Fold Set kombiniert Duo und Fold Duo für 99 €. The Bronze Set kombiniert Soft Bronze mit der Pocket Brush für 55 €.
+- Die Links `/#accessories` und `/konzept#accessoires` führen zur jeweiligen Auswahl. Der Server akzeptiert für die optionale Gästeliste ausschließlich Angebote aus diesem Sortiment.
 
 ## Lokal starten
 
