@@ -2,12 +2,12 @@
 
 Die zweisprachige Boutique und das deutschsprachige Markenbuch sind eine öffentliche Designvorschau. Die Kampagnenmotive und Produktbilder sind KI-Entwürfe. Originalporträts sind im Projekt nicht enthalten. Die Preise und Rezepturen sind Vorschläge. Der Shop verarbeitet keine Käufe, Zahlungen oder Versandaufträge.
 
-## Drop 01
+## Drop 01 · Beauty on the run.
 
 - The Match kostet 55 €. Ein Creme-Blush und ein getönter Peptid-Lippenbalsam bilden zusammen ein Duo. Drei Blushtöne und vier Lippenfarben ergeben zwölf Kombinationen. Links zu früheren Einzelartikeln öffnen das Duo.
-- Lip Pen für 22 € gibt es in drei Konturtönen. Wake Me Up Cream für 42 € enthält 30 ml. Soft Bronze für 36 € gibt es in vier Farbtiefen von Light bis Deep.
+- Lip Pen für 22 € gibt es in drei Konturtönen. Wake Me Up Cream für 42 € kommt im kompakten 30-ml-Pumpspender mit klarer Schutzkappe. Soft Bronze für 36 € gibt es in vier Farbtiefen von Light bis Deep.
 - Fold Duo, Fold Pen, Fold Cream und Fold Compact gibt es in Ice, Bordeaux und Ink. Fold Compact bietet zusätzlich Butter. Tint Pocket und Cuff sind alternative Hüllen für The Match.
-- The Claw ist eine Haarklammer mit abnehmbarer Schlaufe für den Taschenhenkel. Dazu kommen Pocket Brush, The Clip und die passende Lederschlaufe The Loop. The Clip wird ausschließlich separat angeboten.
+- The Claw besteht aus zwei gekreuzten Acetatbändern mit einer abnehmbaren Lederschlaufe für den Taschenhenkel. Die Pocket Brush beinhaltet eine bündige Kappe und einen Metall-Sleeve ohne Anhängerring. Dazu kommen The Clip und die passende Lederschlaufe The Loop. The Clip wird ausschließlich separat angeboten.
 - The Fold Set kostet 99 €, The Bronze Set 55 € und The Lip Set 69 €. The Full Set enthält alle vier Kosmetikprodukte für 139 €. The Wardrobe für 319 € ergänzt sie um vier Fold-Hüllen in einer gemeinsamen Farbe und die Pocket Brush. Die Einzelpreise ergeben zusammen 365 €.
 - `/#accessories`, `/#sets` und `/konzept#accessoires` führen zur jeweiligen Auswahl. Beispiele für direkte Produktlinks sind `/?product=wardrobe&finish=Ink`, `/?product=tint&finish=Havana` und `/?product=claw&finish=Havana`.
 

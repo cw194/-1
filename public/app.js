@@ -51,30 +51,30 @@ const sets=['wardrobe','fullset','lipset','foldset','bronzeset'];
 const products={
  match:{name:'The Match',price:55,image:'block',photos:['peptidepair','hand','twist','pairtones','rouge','peptidetones'],opts:{cheek,lip},sub:['Blush + getönter Peptid-Balm','Blush + tinted peptide balm'],copy:['Ein Tupfer Creme-Blush auf die Wangen, ein Hauch Farbe auf die Lippen. Der getönte Peptid-Balm hat eine runde Kuppe und ein transparentes, glänzendes Finish. Beide Sticks schließen flach aneinander.','A tap of cream blush on the cheeks, a wash of colour on the lips. The rounded peptide balm leaves a sheer, glossy tint. The two sticks click together along the flat edge.'],note:['Immer als Duo. Hüllen und Brusttaschenclip separat.','Always a duo. Sleeves and pocket clip sold separately.'],related:['fold','tint','cuff','clip','lipset']},
  pen:{name:'Lip Pen',price:22,image:'pen',photos:['pencrop','lipset','pensleeve'],opts:{liner},sub:['Konturenstift · 3 Farben','Lip liner · 3 shades'],copy:['Mit der feinen Spitze zuerst den Lippenbogen zeichnen, dann die Mundwinkel verbinden. Die Linie mit dem Finger nach innen verwischen. Darüber den getönten Balm aus The Match tupfen.','Trace the Cupid’s bow with the fine tip and work inwards from the corners. Blur the line with a fingertip and tap the tinted balm from The Match over it.'],note:['Ein Konturenstift in deinem Farbton.','One lip liner in your chosen shade.'],related:['pensleeve','lipset','match']},
- wake:{name:'Wake Me Up Cream',price:42,image:'wake',photos:['wakesleeve','fullset'],sub:['Leichte Tagescreme · 30 ml','Day cream · 30 ml'],copy:['Der erste Schritt am Morgen. Eine kleine Menge der leichten Gesichtscreme auf Wangen, Stirn und Kinn verteilen. Kurz einziehen lassen, bevor du Sonnenschutz und Make-up aufträgst.','The first step in the morning. Smooth a little of the light face cream over cheeks, forehead and chin. Let it settle before sunscreen and makeup.'],note:['Ein eisblauer Tiegel. Fold Cream ist separat erhältlich.','One ice blue jar. Fold Cream sold separately.'],related:['wakesleeve','fullset']},
+ wake:{name:'Wake Me Up Cream',price:42,image:'wake',photos:['wakesleeve','fullset'],sub:['Tagescreme im Pumpspender · 30 ml','Day cream in a mini pump · 30 ml'],copy:['Einmal drücken, mit den Fingerspitzen auf Wangen, Stirn und Kinn verteilen. Kurz einziehen lassen, dann ist die Haut bereit für Sonnenschutz und Make-up.','Press once and smooth the light cream over cheeks, forehead and chin. Let it settle before applying sunscreen and makeup.'],note:['Eisblaue Pumpflasche mit klarer Schutzkappe. Fold Cream ist separat erhältlich.','Ice blue pump bottle with a clear cap. Fold Cream sold separately.'],related:['wakesleeve','fullset']},
  bronze:{name:'Soft Bronze',price:36,image:'bronze',photos:['depth','bronzetones','riviera','bronzeset'],opts:{shade},sub:['Bronzepuder mit Spiegel · 4 Töne','Mirrored bronzer · 4 shades'],copy:['Mit einem weichen Pinsel etwas Puder aufnehmen und über Schläfen und Wangen streichen. Den Spiegel im Deckel brauchst du spätestens, wenn die Lippen wieder Farbe bekommen.','Swirl a soft brush over the pressed powder and sweep it across the temples and cheeks. Keep the mirror handy for a fresh touch of lip colour.'],note:['Eine Spiegeldose in deiner Farbe.','One mirrored compact in your chosen shade.'],related:['brush','compact','bronzeset']},
  fold:{name:'Fold Duo',price:49,image:'duosleeve',photos:['look','empty'],opts:{finish:leather},for:'match',sub:['Nappaleder für The Match','Nappa leather for The Match'],copy:['Die schräge Falte gibt den Blick auf das +1 frei. Das geschlossene Duo gleitet von oben hinein. Der Ring bleibt am Taschenhenkel.','A diagonal fold reveals the +1. Slide the closed duo into the top. The ring stays on the handle of your bag.']},
  tint:{name:'Tint Pocket',price:45,image:'acetate',photos:['block'],opts:{finish:['Rose','Smoke','Havana']},for:'match',sub:['Offene Acetattasche für The Match','Open acetate pocket for The Match'],copy:['Die tiefe, schräge Kante lässt fast die Hälfte des Duos frei. Greif es oben und zieh es mit einer Hand heraus. Durch das Acetat schimmert das zweifarbige Gehäuse.','A low diagonal opening leaves almost half the duo exposed. Grip it at the top and lift it out with one hand. The two colours show through the acetate.']},
  cuff:{name:'Cuff',price:79,image:'cuffpair',photos:['block'],opts:{finish:['Silver','Gold']},for:'match',sub:['Poliertes Metall für The Match','Polished metal for The Match'],copy:['Ein schmales Band schwingt sich um das Duo. Durch den offenen Ausschnitt bleiben die beiden Hälften sichtbar. Wähle zwischen Silberglanz und warmem Goldton.','A slim band curves around the duo. The cutout reveals both halves of the case. Choose a cool silver or a warm gold finish.']},
- wakesleeve:{name:'Fold Cream',price:49,image:'wakesleeve',photos:['wake'],opts:{finish:leather},for:'wake',sub:['Leder für Wake Me Up Cream','Leather for Wake Me Up Cream'],copy:['Ein weicher, tiefer Boden für den Tiegel. Die schräge Kante endet unter dem Deckel, damit du ihn am Rand greifen kannst.','A soft, deep base for the jar. The slanted edge stops below the lid so you can lift it out easily.']},
+ wakesleeve:{name:'Fold Cream',price:49,image:'wakesleeve',photos:['wake'],opts:{finish:leather},for:'wake',sub:['Leder für Wake Me Up Cream','Leather for Wake Me Up Cream'],copy:['Das Nappaleder legt sich eng um die kleine Flasche. Die Kante verläuft unterhalb des Pumpkopfs. So kannst du die Kappe abziehen, während die Creme im Sleeve bleibt.','Soft nappa wraps around the little bottle. The fold sits below the pump so you can take the cap off while the cream stays in its sleeve.']},
  pensleeve:{name:'Fold Pen',price:29,image:'pensleeve',photos:['pen'],opts:{finish:leather},for:'pen',sub:['Leder für den Lip Pen','Leather for Lip Pen'],copy:['Der schlanke Köcher hängt am silberfarbenen Ring. Schiebe deinen Lip Pen mit aufgesetzter Kappe hinein.','A slim leather sheath suspended from a silver-tone ring. Slide in your Lip Pen with its cap on.']},
  compact:{name:'Fold Compact',price:59,image:'compactsleeve',photos:['day','bronze'],opts:{finish:[...leather,'Butter']},for:'bronze',sub:['Leder für Soft Bronze','Leather for Soft Bronze'],copy:['Eine runde Tasche für die Spiegeldose. Die Falte ist an einer Seite tiefer, damit du das Compact mit zwei Fingern herausnehmen kannst.','A round pouch for the mirrored compact. The fold dips on one side so you can remove it with two fingers.']},
- claw:{name:'The Claw',price:39,image:'claw',photos:['clawhair','clawbag'],opts:{finish:['Havana','Ice','Bordeaux']},sub:['Haarklammer mit Taschenanhänger','Hair claw with bag loop'],copy:['Haare hoch, Lederschlaufe ab. Wenn du das Haar wieder offen trägst, hängst du die Klammer mit der kurzen Lasche an den Taschenhenkel.','Hair up, loop off. When you let your hair down, hook the claw to your bag with its short leather strap.'],note:['Eine Haarklammer mit abnehmbarer schwarzer Lederschlaufe und Ring.','One hair claw with a detachable black leather strap and ring.'],related:['tint','fold']},
+ claw:{name:'The Claw',price:39,image:'claw',photos:['clawhair','clawbag'],opts:{finish:['Havana','Ice','Bordeaux']},sub:['Haarklammer aus Acetat · 3 Farben','Acetate hair claw · 3 colours'],copy:['Zwei Bänder aus Acetat kreuzen sich zu einem geschwungenen Plus. Im Zentrum sitzt ein kleiner silberner Pin. Zum Hochstecken löst du die Klammer von der Lederlasche am Taschenhenkel.','Two curved acetate ribbons cross to form a plus, with a tiny silver pin at the centre. Slip the claw off the leather loop on your bag when you want to put your hair up.'],note:['Eine Haarklammer mit abnehmbarer schwarzer Lederschlaufe und Ring.','One hair claw with a detachable black leather strap and ring.'],related:['tint','fold']},
  clip:{name:'The Clip',price:16,image:'clip',photos:['dance'],for:'match',sub:['Brusttaschenclip für The Match','Pocket clip for The Match'],copy:['Der silberfarbene Clip sitzt auf der Rückseite des geschlossenen Duos. So trägst du es an der Brusttasche deines Blazers.','The silver-tone clip fits onto the back of your closed duo. Slip it onto the breast pocket of your blazer.'],note:['Nur der Clip. Separat erhältlich, in keinem Set enthalten.','Clip only. Sold separately and never bundled.'],related:['match','loop']},
  loop:{name:'The Loop',price:24,image:'loop',photos:['carry'],for:'match',sub:['Lederschlaufe für The Clip','Leather loop for The Clip'],copy:['Lege die bordeauxrote Lederschlaufe um den Henkel und befestige den Clip des Duos am schmalen Metallsteg.','Wrap the burgundy leather loop around your bag handle and secure the duo’s clip to the narrow bar.'],note:['Nur die Lederschlaufe. Du benötigst The Clip zusätzlich.','Leather loop only. Requires The Clip, sold separately.'],related:['clip','match']},
- brush:{name:'Pocket Brush',price:24,image:'brush',photos:['bronzeset'],for:'bronze',sub:['Reisepinsel mit Ring','Travel brush with ring'],copy:['Die weiche Kuppel verteilt das Puder auf den Wangen. Die Kappe schützt die Borsten auf dem Weg nach Hause.','A soft dome to sweep powder onto cheeks. Put the cap back on to protect the bristles on the way home.'],note:['Ein Pinsel mit Kappe.','One brush with cap.'],related:['bronze','bronzeset']},
+ brush:{name:'Pocket Brush',price:24,image:'brush',photos:['brushopen','bronzeset'],for:'bronze',sub:['Pinsel mit Kappe und Metall-Sleeve','Capped brush with metal sleeve'],copy:['Ein Band aus poliertem Metall schwingt sich um den bordeauxroten Griff. Die runde Pinselspitze verteilt Soft Bronze auf den Wangen. Danach schließt die Kappe bündig über den Borsten.','A sweep of polished metal curves around the burgundy handle. Brush Soft Bronze onto your cheeks with the domed tip, then slip the cap back on to cover the bristles completely.'],note:['Inklusive Schutzkappe und silberfarbenem Metall-Sleeve.','Includes a protective cap and a silver-tone metal sleeve.'],related:['bronze','bronzeset']},
  lipset:{name:'The Lip Set',price:69,image:'lipset',parts:['match','pen'],opts:{cheek,lip,liner},sub:['The Match + Lip Pen','The Match + Lip Pen'],copy:['Die Kontur in Cocoa, darüber ein Hauch Satin? Stell deine Lippenkombination zusammen und wähle den Blush dazu.','A Cocoa outline with a wash of Satin? Pair your liner and balm, then pick the blush to go with them.']},
  foldset:{name:'The Fold Set',price:99,image:'foldset',parts:['match','fold'],opts:{cheek,lip,finish:leather},sub:['The Match + Fold Duo','The Match + Fold Duo'],copy:['Wähle die beiden Farben deines Duos und den Leder-Sleeve für die Tasche.','Pick the shades for your duo and a leather sleeve to carry them.']},
- bronzeset:{name:'The Bronze Set',price:55,image:'bronzeset',parts:['bronze','brush'],opts:{shade},sub:['Soft Bronze + Pocket Brush','Soft Bronze + Pocket Brush'],copy:['Wähle deinen Bronzer. Der kleine Pinsel kommt mit.','Choose your shade of Soft Bronze. The brush comes along.']},
+ bronzeset:{name:'The Bronze Set',price:55,image:'bronzeset',parts:['bronze','brush'],opts:{shade},sub:['Soft Bronze + Pocket Brush','Soft Bronze + Pocket Brush'],copy:['Soft Bronze in deinem Ton und die geschlossene Pocket Brush mit Metall-Sleeve.','Your shade of Soft Bronze and the capped Pocket Brush in its metal sleeve.']},
  fullset:{name:'The Full Set',price:139,image:'fullset',parts:makeup,opts:{cheek,lip,liner,shade},sub:['Alle vier Beauty-Produkte','All four beauty products'],copy:['Tagespflege, das Duo für Wangen und Lippen, ein feiner Konturenstift und Bronzer mit Spiegel. Vier Produkte für deinen Look.','Day cream, the duo for cheeks and lips, a precise lip liner and a bronzer with mirror. Four products for your look.']},
- wardrobe:{name:'The Wardrobe',price:319,image:'wardrobe',parts:[...makeup,'fold','pensleeve','wakesleeve','compact','brush'],opts:{cheek,lip,liner,shade,finish:leather},sub:['Die ganze Routine mit vier Sleeves','The full routine with four sleeves'],copy:['Alle vier Beauty-Produkte, für jedes ein passender Leder-Sleeve und die Pocket Brush. Du bestimmst die Make-up-Töne und eine gemeinsame Lederfarbe.','All four beauty products with a fitting leather sleeve for each, plus Pocket Brush. Pick your makeup shades and one leather colour for the four sleeves.']}
+ wardrobe:{name:'The Wardrobe',price:319,image:'wardrobe',parts:[...makeup,'fold','pensleeve','wakesleeve','compact','brush'],opts:{cheek,lip,liner,shade,finish:leather},sub:['Vier Lederhüllen und ein Metall-Sleeve','Four leather sleeves and one metal sleeve'],copy:['Vier Beauty-Produkte in passenden Lederhüllen und die Pocket Brush im silberfarbenen Metall-Sleeve. Du wählst die Make-up-Töne und eine Lederfarbe für alle vier Hüllen.','Four beauty essentials in matching leather sleeves, plus the capped Pocket Brush in its silver-tone metal sleeve. Pick your shades and one leather colour for all four sleeves.']}
 };
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const valueFor=(id,k,value)=>products[id].opts?.[k]?.find(v=>v.toLowerCase()===String(value).toLowerCase());
 const defaults={cheek:'Poplin',lip:'Satin',shade:'Medium',liner:'Rosewood',finish:'Ice'};
 const members=id=>products[id].parts||[id];
 const sumParts=id=>members(id).reduce((sum,i)=>sum+products[i].price,0);
-const fieldLabel=(k,id)=>({cheek:'Cheek Blush',lip:'Tinted Peptide Lip Balm',liner:'Lip Pen',shade:'Soft Bronze',finish:id==='wardrobe'?t('Alle vier Sleeves','All four sleeves'):id==='foldset'?'Fold Duo':t('Farbe','Colour')})[k];
+const fieldLabel=(k,id)=>({cheek:'Cheek Blush',lip:'Tinted Peptide Lip Balm',liner:'Lip Pen',shade:'Soft Bronze',finish:id==='wardrobe'?t('Alle vier Lederhüllen','All four leather sleeves'):id==='foldset'?'Fold Duo':t('Farbe','Colour')})[k];
 const fields=id=>Object.keys(products[id].opts||{});
 function initial(id,source={}){
  const row={id};
@@ -96,6 +96,9 @@ const goBtn=(act,title)=>button(act,title,'textlink');
 const swatch=(key,val)=>`<i aria-hidden="true" style="--tone:${shades[key][val][0]}"></i>`;
 
 const photolabels={
+ wake:['Eisblaue Pumpflasche mit durchsichtiger Schutzkappe','Ice blue pump bottle with clear cap'],
+ brush:['Geschlossene Pocket Brush mit geschwungenem Metall-Sleeve','Capped Pocket Brush with its curved metal sleeve'],
+ brushopen:['Geöffneter Puderpinsel mit Schutzkappe daneben','Open powder brush with cap alongside'],
  clawhair:['The Claw im Haar','The Claw in the hair'],clawbag:['The Claw als Taschenanhänger','The Claw as a bag charm'],
  look:['Fold Duo in Ice an einer Tasche','Fold Duo in Ice on a bag'],night:['Caro beim Ausgehen mit ihrer Freundin','Caro on a night out with her friend'],
  after:['Zwei Freundinnen vor dem Spiegel','Two friends at the mirror'],dance:['Ein Duo am Revers','A duo on a blazer'],riviera:['Soft Bronze am Meer','Soft Bronze by the sea'],
@@ -125,7 +128,8 @@ function photo(id,row,key=products[id].image,eager=false){
   if(key==='compactsleeve'&&row.finish==='Butter')return photo(id,row,'compact',eager);
   const family=({claw:'claw',cuffpair:'cuff',acetate:'tint',compactsleeve:'compact',pensleeve:'pensleeve',wakesleeve:'wakesleeve',duosleeve:'fold'})[key];
   const n=Math.max(products[family].opts.finish.indexOf(row.finish),0);
-  return `<span class="strip s-${key}" style="--size:${strips[key]*100}%;--left:${n*-100}%">${img(key,products[family].name+' · '+products[family].opts.finish[n],'',eager)}</span>`;
+  const offset=key==='claw'?[0,-98,-195.5][n]:key==='wakesleeve'?[-9,-100,-193][n]:-100*n;
+  return `<span class="strip s-${key}" style="--size:${strips[key]*100}%;--left:${offset}%">${img(key,products[family].name+' · '+products[family].opts.finish[n],'',eager)}</span>`;
  }
  if(key==='kit')return `<span class="kit">${['duosleeve','pensleeve','wakesleeve','compactsleeve'].map(k=>photo('wardrobe',row,k,true)).join('')}</span>`;
  return `<span class="shot ph-${key}">${img(key,descr,'',eager)}</span>`;
@@ -162,7 +166,7 @@ function scene(){
  $('#store').innerHTML=`<section class="cover" id="home">
  ${img('film',t('KI-Kampagne mit Caro Daur am Meer','AI campaign with Caro Daur by the sea'),'film',true)}
  <div class="covertext"><h1>${img('mark','+1','',true)}<span>by Caro Daur</span></h1>
- <p>Beauty to go.</p>${goBtn('goto:collection',t('Kollektion entdecken','Discover the collection'))}</div>
+ <p>Beauty on the run.</p>${goBtn('goto:collection',t('Kollektion entdecken','Discover the collection'))}</div>
  <span class="credit">${t('KI-Kampagnenmotiv','AI campaign image')}</span></section>
  <section id="collection" class="catalog">
  <div class="sect"><h2>Beauty</h2>${goBtn('goto:sets',t('Alle Sets','All sets'))}</div>
@@ -173,12 +177,12 @@ function scene(){
  <div class="pairs">${looks.map(([a,b],n)=>`<button data-act="look:${n}"><span class="chip" style="--one:${shades.cheek[a][0]};--two:${shades.lip[b][0]}"></span>${a} × ${b}${icon('right',17)}</button>`).join('')}</div>
  ${goBtn('open:match',t('Duo zusammenstellen','Build your duo')+' · '+money(55))}</div></section>
  <section class="clawstory" id="claw">
- <div class="clawphotos">${img('clawhair',alt('clawhair'))}${img('clawbag',alt('clawbag'))}</div>
- <div class="clawcopy"><h2>The Claw</h2><p>${t('Im Haar oder an der Tasche. Mit einer abnehmbaren Lederschlaufe.','In your hair or on your bag. With a detachable leather loop.')}</p>${goBtn('open:claw',t('Drei Farben entdecken','Discover three colours'))}</div></section>
+ <div class="clawphotos"><button data-act="clawphoto:1" aria-label="${alt('clawhair')}">${img('clawhair',alt('clawhair'))}</button><button data-act="clawphoto:2" aria-label="${alt('clawbag')}">${img('clawbag',alt('clawbag'))}</button></div>
+ <div class="clawcopy"><h2>The Claw</h2><p>${t('Ein Plus aus zwei geschwungenen Acetatbändern. Heute im Haar, morgen am Taschenhenkel.','Two sculpted acetate ribbons form a plus. In your hair today, on your bag tomorrow.')}</p>${goBtn('open:claw',t('Drei Farben entdecken','Discover three colours'))}</div></section>
  <section class="catalog" id="accessories"></section>
  <section id="sets" class="sets">
  <div class="story wardrobe"><div class="storytext"><div class="kicker">${t('Das große Set','The complete set')}</div><h2>The Wardrobe</h2>
- <p>${t('Vier Beauty-Produkte, vier passende Lederhüllen und die Pocket Brush in einer bordeauxroten Box.','Four beauty essentials, four matching sleeves and Pocket Brush in one burgundy box.')} ${t('Du wählst alle Make-up-Töne und eine Lederfarbe für das ganze Set.','Choose your shades and one leather colour for the whole set.')}</p>
+ <p>${t('Vier Beauty-Produkte in Leder und die Pocket Brush in poliertem Metall, zusammen in einer bordeauxroten Box.','Four beauty essentials wrapped in leather and the Pocket Brush in polished metal, all in one burgundy box.')} ${t('Du wählst alle Make-up-Töne und eine Lederfarbe für das ganze Set.','Choose your shades and one leather colour for the whole set.')}</p>
  ${goBtn('open:wardrobe',t('Set zusammenstellen','Build the set')+' · '+money(319))}</div>
  <button class="storyimage" data-act="open:wardrobe">${img('wardrobe','The Wardrobe · Ice')}</button></div>
  <div class="catalog"><div class="sect"><h2>${t('Weitere Sets','More sets')}</h2></div><div class="grid">${sets.slice(1).map(tile).join('')}</div></div></section>
@@ -252,7 +256,9 @@ function search(){
    if(p.opts?.lip)tags.push('lippenbalsam rouge lip balm peptide stick duo');
    if(p.opts?.shade)tags.push('bronzer puder powder spiegel mirror');
    if(p.opts?.liner)tags.push('lipliner liner kontur pen');
-   if(id==='claw')tags.push('haarklammer haarspange bag charm hair');
+   if(id==='claw')tags.push('haarklammer haarspange bag charm hair spange acetat bänder ribbon');
+   if(members(id).includes('brush'))tags.push('pinsel kabuki kappe deckel metall metallhülle sleeve metal cap brush');
+   if(members(id).includes('wake')||id==='wakesleeve')tags.push('pumpspender pumpflasche gesichtscreme pumpe bottle');
    return [p.name,...p.sub,...palette,...tags].join(' ').toLowerCase().includes(q);
   });
   $('#results').innerHTML=matches.map(id=>`<button class="result" data-act="searchpick:${id}"><span class="thumb">${photo(id,selected[id])}</span><span>${products[id].name}<small>${t(...products[id].sub)}</small></span><span>${money(products[id].price)}</span></button>`).join('')||`<p class="note">${t('Nichts gefunden. Probiere „Satin“ oder „Claw“.','Nothing found. Try “Satin” or “Claw”.')}</p>`;
@@ -268,16 +274,21 @@ function galleryKeys(id){
 }
 function gallery(){
  const {id}=choice,keys=galleryKeys(id),key=keys[pic]||keys[0];
+ const captions={
+  brush:[t('Geschlossen','Closed'),t('Geöffnet','Open'),t('Im Set','In the set')],
+  claw:[t('Klammer','Claw'),t('Im Haar','In the hair'),t('An der Tasche','On the bag')],
+  wake:[t('Flasche','Bottle'),t('Im Sleeve','In the sleeve'),t('Im Set','In the set')]
+ }[id];
  const preview=key==='kit'?t('Die vier Hüllen','The four sleeves')+' · '+choice.finish:
   key==='wardrobe'||key==='foldset'?t('Abgebildet in Ice','Shown in Ice'):
   key==='look'||key==='empty'?t('Abgebildet in Ice','Shown in Ice'):
   key==='day'?t('Abgebildet in Butter','Shown in Butter'):key==='clawhair'||key==='clawbag'?t('Abgebildet in Havana','Shown in Havana'):
   key==='depth'?choice.shade:key==='pen'?'Rosewood  /  Cocoa  /  Plum':key==='bronzetones'?'Light  /  Medium  /  Tan  /  Deep':'';
- return `<div class="gallery g-${key}">
+ return `<div class="gallery g-${key}${captions?' withviews':''}">
  <div class="gallery-main">${photo(id,choice,key,true)}</div>
  ${preview?`<span class="pictitle">${preview}</span>`:''}
  ${keys.length>1?`<div class="gal-arrows">${small('pic:-1','prev',t('Vorheriges Foto','Previous photo'),'round',17)}${small('pic:1','next',t('Nächstes Foto','Next photo'),'round',17)}</div>
-  <div class="pips">${keys.map((im,i)=>`<button data-act="image:${i}" aria-pressed="${pic===i}" aria-label="${t('Foto','Photo')} ${i+1}"><i></i></button>`).join('')}</div>`:''}
+  ${captions?`<div class="views" role="group" aria-label="${t('Produktansichten','Product views')}">${captions.map((label,i)=>`<button data-act="image:${i}" aria-pressed="${pic===i}">${label}</button>`).join('')}</div>`:`<div class="pips">${keys.map((im,i)=>`<button data-act="image:${i}" aria-pressed="${pic===i}" aria-label="${t('Foto','Photo')} ${i+1}"><i></i></button>`).join('')}</div>`}`:''}
  </div>`;
 }
 function colorRow(k){
@@ -386,7 +397,7 @@ function info(key){
   [t('Ist der Brusttaschenclip dabei?','Is the pocket clip included?'),t('The Clip ist ein eigenes Accessoire für 16 €. Er ist in keinem Set enthalten. The Loop benötigt diesen Clip. Die Hüllen haben einen eigenen Ring.','The Clip is a separate €16 accessory. No set includes it. The Loop requires it. Each sleeve has its own ring.')],
   [t('Welche Hülle passt?','Which sleeve fits?'),t('Für The Match gibt es Fold Duo, Cuff und Tint Pocket. Die Creme passt in Fold Cream, der Lip Pen in Fold Pen und Soft Bronze in Fold Compact. Schiebe das geschlossene Produkt hinein.','The Match fits Fold Duo, Cuff and Tint Pocket. Use Fold Cream for your cream, Fold Pen for the liner and Fold Compact for your bronzer. Slip the closed product inside.')],
   [t('Kann ich die Haarklammer an der Tasche tragen?','Can I wear the claw on my bag?'),t('Ja. The Claw hat eine eigene kurze Lederlasche mit Ring. Vor dem Einsetzen ins Haar nimmst du die Lasche ab.','Yes. The Claw comes with its own short leather tab and ring. Remove the tab before putting the claw in your hair.')],
-  [t('Was ist in The Wardrobe?','What comes in The Wardrobe?'),t('The Match, Wake Me Up Cream, Lip Pen, Soft Bronze, Pocket Brush und vier passende Lederhüllen in einer gemeinsamen Farbe.','The Match, Wake Me Up Cream, Lip Pen, Soft Bronze, Pocket Brush and four matching sleeves in a single colour.')],
+  [t('Was ist in The Wardrobe?','What comes in The Wardrobe?'),t('The Match, Wake Me Up Cream, Lip Pen, Soft Bronze, die Pocket Brush mit Kappe und Metall-Sleeve sowie vier Lederhüllen in deiner Wunschfarbe.','The Match, Wake Me Up Cream, Lip Pen, Soft Bronze, Pocket Brush with a cap and metal sleeve, and four matching leather sleeves in a single colour.')],
   [t('Kann ich bestellen?','Can I order?'),t('Du siehst eine Designvorschau. Du kannst Produkte kombinieren, die Auswahl teilen und speichern. Produkte, Rezepturen und Preise sind Entwürfe. Der Verkauf hat noch nicht begonnen.','This is a design preview. Build, share and save your selection. Products, formulas and prices are provisional. Sales have not started yet.')]];
  if(key==='info')show('side',faq.map(([q,a])=>`<details><summary>${q} ${icon('add',18)}</summary><p>${a}</p></details>`).join(''),t('Fragen & Antworten','FAQ'));
  if(key==='privacy')show('side',`<p>${t('Deine Tasche und deine Sprache werden in diesem Browser gespeichert. Du kannst beides hier löschen.','Your bag and language are stored in this browser. You can erase both here.')}</p>
@@ -431,6 +442,7 @@ function clickAction(act,trigger){
   case 'filter':filter=x;accessoriesSection();break;
   case 'time':case 'story':campaign=a==='time'?k:(campaign+k+3)%3;campaignSection();break;
   case 'open':pick(x,selected[x]);break;
+  case 'clawphoto':pick('claw',{finish:'Havana'});changePicture(k);break;
   case 'companion':pick(x,choice);break;
   case 'look':pick('match',{cheek:looks[k][0],lip:looks[k][1]},-1,'cheek');break;
   case 'swatch':{

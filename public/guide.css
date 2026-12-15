@@ -37,8 +37,8 @@ nav a:hover,.shop:hover,.chapter:hover,footer a:hover{text-decoration:underline;
 .cover{position:relative;isolation:isolate;color:var(--paper);background:#1d3043;min-height:clamp(510px,min(52vw,88vh),1360px);min-height:clamp(510px,min(52vw,88svh),1360px);display:flex}
 .cover>img{position:absolute;top:0;left:0;height:100%;object-position:72% 45%;z-index:-1}
 .cover-copy{padding:3.4vw var(--edge) 3vw;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
-h1{font-size:clamp(82px,11.9vw,300px);letter-spacing:-.088em;line-height:.82;margin:-.13em 0 .15em -.055em}
-h1 em{display:block;margin-left:.34em;font-size:1.25em;letter-spacing:-.07em}
+h1{font-size:clamp(82px,10.25vw,245px);letter-spacing:-.088em;line-height:.82;margin:-.13em 0 .15em -.055em}
+h1 em{display:block;margin:.02em 0 0 .11em;font-size:1.03em;letter-spacing:-.055em;white-space:nowrap}
 .chapter{font-size:clamp(14px,1.2vw,25px)}
 .credit{position:absolute;bottom:1.65vw;right:2vw;color:white;text-shadow:0 1px 5px #000;letter-spacing:.09em;font-size:clamp(9px,.68vw,15px)}
 .opener{text-align:center;padding:var(--gap) var(--edge)}
@@ -106,7 +106,8 @@ td a.featured:after,td a:hover:after{outline:1px solid;outline-offset:3px}
 .shells,.tools{margin-top:clamp(42px,5.3vw,126px);border-top:var(--line);padding-top:clamp(42px,5.3vw,126px)}
 .shells{grid-template-columns:20fr 27fr}
 .shells>.entry .item>img{height:auto}
-.tools{grid-template-columns:4fr 4fr 5fr}
+.tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+.trio .item img{aspect-ratio:4/5}.trio .wake .item img{object-fit:cover;object-position:50% 40%}
 .bundle{background:#f1ebe8}
 .bundle .opener{padding-bottom:calc(.68 * var(--gap))}
 .sets{grid-template-columns:repeat(4,minmax(0,1fr));padding:0 var(--edge) var(--gap)}
@@ -185,7 +186,7 @@ footer a{white-space:nowrap}
   nav{order:3;flex:0 0 100%;gap:0;justify-content:space-between;font-size:clamp(10px,2.85vw,15px)}
   .cover{min-height:480px}
   .cover>img{object-position:78% 45%}
-  h1{font-size:11.6vw}
+  h1{font-size:10vw}
   .cover-copy{padding:32px var(--edge) 25px}
   .duo,.shades,.identity .feature,.timeline,.evidence{grid-template-columns:1fr}
   .duo .copy,.identity .copy{padding:46px var(--edge)}
@@ -225,7 +226,7 @@ footer a{white-space:nowrap}
   .cover>img{object-position:85% 50%}
   .cover:after{content:"";position:absolute;left:0;bottom:0;height:66%;width:100%;background:linear-gradient(transparent,#0b0f18b8);z-index:-1}
   .cover-copy{padding:23px var(--edge) 12px}
-  h1{font-size:21vw;line-height:.89;margin-top:auto;margin-bottom:.3em}
+  h1{font-size:18.8vw;line-height:.89;margin-top:auto;margin-bottom:.3em}
   h1 em{margin-left:.17em}
   .credit{right:var(--edge);bottom:28px;font-size:8px}
   .products .opener h2{font-size:7.7vw}
