@@ -57,6 +57,12 @@ const sets = [
   }
 ];
 const byId = id => sets.find(p => p.id === id);
+const campaignFilm = {
+  id:'campaign', title:'Court to Midnight', seconds:24,
+  film:'court-to-midnight', poster:'court-to-midnight',
+  synopsis:['KI-Fotofilm mit Originalmusik','AI photo film with original music']
+};
+const filmById = id => id===campaignFilm.id ? campaignFilm : byId(id);
 const variant = (p, finish) => p?.variants.find(v => v[0] === finish);
 const selected = Object.fromEntries(sets.map(p=>[p.id, p.variants[p.signature]]));
 const view = {match:'core', sport:'core'};
@@ -79,14 +85,19 @@ const bagIcon = icon('M4 7.7H20L21 21H3ZM8.5 9V6a3.5 3.5 0 1 1 7 0v3');
 const shareIcon = icon('M12 15V2M7 7L12 2L17 7M7 10H4V22H20V10H17');
 const logo = '<img src="/assets/mark.svg" alt="+1" width="50" height="40">';
 const filmButton = p => `<button type="button" class="play" data-film="${p.id}" aria-label="${p.title} · ${t('Film abspielen','Play film')} · 00:${p.seconds}">${play} Film <span>00:${p.seconds}</span></button>`;
+const filmLabel = () => `${campaignFilm.title} · ${t('KI-Fotofilm abspielen','Play AI photo film')} · 00:${campaignFilm.seconds}`;
 function header() {
   $('.skip').textContent=t('Zur Kollektion','Skip to collection');
   $('#header').innerHTML=`<nav aria-label="${t('Hauptmenü','Primary')}">
     <a href="#match">Beauty</a><a href="#sport">Sport</a><a href="#boxes">${t('Boxen','Boxes')}</a>
+    <a href="#campaign">${t('Kampagne','Campaign')}</a>
   </nav>
   <button class="menu" data-action="menu" aria-label="${t('Menü','Menu')}">${icon('M1 8H23M1 16H23')}</button>
   <a class="brand" href="/" aria-label="+1 by Caro Daur">${logo}<span>by Caro Daur</span></a>
-  <div class="tools"><a class="campaign-link" href="#campaign">${t('Kampagne','Campaign')}</a>
+  <button class="watch" type="button" data-film="campaign" aria-label="${filmLabel()}" aria-haspopup="dialog">
+    ${play}<span class="watch-long">${campaignFilm.title}</span><span class="watch-short">Film</span>
+  </button>
+  <div class="tools">
     <button data-action="language" aria-label="${t('Switch to English','Auf Deutsch wechseln')}">${t('EN','DE')}</button>
     <button data-action="bag">${bagIcon}<span class="sr">${t('Tasche','Bag')}</span><span id="number">(${count()})</span></button>
   </div>`;
@@ -180,11 +191,32 @@ function boxes() {
   </figure>`).join('')}</div>`;
 }
 const portraits = [
-  ['dressing','18:45','Caro Daur beim Fertigmachen vor dem Spiegel','Caro Daur getting ready at the mirror'],
-  ['taxi','20:10','Caro Daur auf dem Rücksitz im Taxi','Caro Daur in the back of a cab'],
   ['court','09:00','Caro Daur mit The Match Point am Tennisplatz','Caro Daur with The Match Point at the court'],
-  ['midday','12:00','Caro Daur nach dem Training','Caro Daur after practice']
+  ['midday','12:00','Caro Daur nach dem Training','Caro Daur after practice'],
+  ['dressing','18:45','Caro Daur beim Fertigmachen vor dem Spiegel','Caro Daur getting ready at the mirror'],
+  ['taxi','20:10','Caro Daur auf dem Rücksitz im Taxi','Caro Daur in the back of a cab']
 ];
+function campaign() {
+  const frames=portraits.map(([file,time,de,english],i)=>`<figure>
+    <button data-portrait="${i}"><img width="800" height="1000" loading="lazy" src="${asset(file)}" alt="${t(de,english)} · ${t('KI-Motiv','AI image')}"></button>
+    <figcaption>${time}</figcaption>
+  </figure>`);
+  $('#campaign').innerHTML=`<div class="title-block">
+    <span class="eyebrow">${t('KI-Fotofilm','AI photo film')} &nbsp; / &nbsp; Caro Daur</span>
+    <h2 id="campaign-title">${campaignFilm.title}</h2>
+    <p>${t('Vom Tennisplatz ins Café, vom Café ins Blitzlicht.','From the court to the café, from coffee to camera flashes.')}</p>
+  </div>
+  <div class="portraits">
+    ${frames[0]}${frames[1]}
+    <button class="poster" type="button" data-film="campaign" aria-label="${filmLabel()}" aria-haspopup="dialog">
+      <img loading="lazy" src="${asset(campaignFilm.poster)}" width="720" height="1280" alt="">
+      <span class="poster-play">${play}</span>
+      <span class="poster-text">${t('Film ansehen','Watch film')} &nbsp; 00:${campaignFilm.seconds}</span>
+    </button>
+    ${frames[2]}${frames[3]}
+  </div>
+  <p class="note">${t('KI-Kampagne mit 3D-Produktaufnahmen und Originalmusik','AI campaign with 3D product shots and original music')}</p>`;
+}
 function render() {
   document.documentElement.lang=en?'en':'de';
   header();
@@ -192,12 +224,9 @@ function render() {
   $('#editions').innerHTML=`<div class="intro"><h2>Beauty on the run.</h2><p>${t('Drei Produkte. Zwei Klicks. Ein Trio für deine Tasche.','Three products. Two clicks. One trio for your bag.')}</p></div>`+sets.map(setSection).join('');
   sets.forEach(refresh);
   boxes();
-  $('#campaign').innerHTML=`<div class="title-block"><span class="eyebrow">${t('Kampagne','Campaign')} &nbsp; / &nbsp; Caro Daur</span>
-    <h2>Off duty. On court.</h2></div>
-    <div class="portraits">${portraits.map(([file,time,de,english],i)=>`<figure><button data-portrait="${i}"><img width="800" height="1000" loading="lazy" src="${asset(file)}" alt="${t(de,english)} · ${t('KI-Motiv','AI image')}"></button><figcaption>${time} &nbsp; / &nbsp; ${sets[i<2?0:1].line}</figcaption></figure>`).join('')}</div>
-    <p class="note">${t('KI-Kampagnenmotive für +1 by Caro Daur','AI-generated campaign concepts for +1 by Caro Daur')}</p>`;
+  campaign();
   $('#footer').innerHTML=`<a href="#top" aria-label="${t('Nach oben','Back to top')}">${logo}</a>
-    <nav><a href="#match">Beauty</a><a href="#sport">Sport</a><a href="#boxes">${t('Boxen','Boxes')}</a>
+    <nav><a href="#match">Beauty</a><a href="#sport">Sport</a><a href="#boxes">${t('Boxen','Boxes')}</a><a href="#campaign">${t('Kampagne','Campaign')}</a>
       <a href="/konzept">${t('Markenbuch','Brand book')} ↗</a><button data-action="privacy">${t('Datenschutz','Privacy')}</button></nav>
     <small>${t('Designvorschau · KI-Motive und 3D-Modelle · Kein Verkauf','Design preview · AI images and 3D models · No sales')}</small>`;
 }
@@ -214,7 +243,7 @@ function menu() {
     <a href="#campaign">${t('Kampagne','Campaign')}</a>
     <a href="/konzept">${t('Markenbuch','Brand book')} ↗</a></nav>`);
 }
-function showFilm(p) {
+function showFilm(p, fromClick=true) {
   const title=p.title+' · 00:'+p.seconds;
   cinema.className='movie';
   cinema.innerHTML=`<div class="screen">
@@ -223,8 +252,8 @@ function showFilm(p) {
     <div class="cinema-bottom"><span>${tr(p.synopsis)}</span><a class="under" href="/assets/${p.film}.mp4" download>MP4 ↓</a></div>
   </div>`;
   cinema.showModal();
-  // User gestures can start sound. Direct links retain native controls if autoplay is blocked.
-  $('video',cinema).play().catch(()=>{});
+  // Only an explicit play action should start the soundtrack.
+  if(fromClick) $('video',cinema).play().catch(()=>{});
 }
 function showImage(file,text) {
   cinema.className='picture';
@@ -311,7 +340,7 @@ function showBag() {
       <nav class="bag-nav"><a class="under" href="#match">The Match Trio</a><a class="under" href="#sport">The Match Point</a></nav>${waitlist?form():''}`);
 }
 function privacy() {
-  drawer(t('Datenschutz','Privacy'),`<p>${t('Die Vorschau speichert Sprache und Tasche im lokalen Speicher deines Browsers. Beide Filme werden direkt von dieser Website geladen, sobald du sie öffnest.','This preview saves language and bag selections in local browser storage. Both films are loaded from this website when opened.')}</p>
+  drawer(t('Datenschutz','Privacy'),`<p>${t('Die Vorschau speichert Sprache und Tasche im lokalen Speicher deines Browsers. Filme werden direkt von dieser Website geladen, sobald du sie öffnest.','This preview saves language and bag selections in local browser storage. Films are loaded from this website when opened.')}</p>
     ${waitlist?`<p>${t('Bei einer freiwilligen Anmeldung werden deine E-Mail-Adresse und die erste Auswahl auf dem Server gespeichert. Das Löschen der Browserdaten betrifft diese Anmeldung nicht.','If you sign up, the server stores your email and first selection. Clearing browser data does not delete your registration.')}</p>`:''}
     <button class="primary" data-action="erase">${t('Lokale Auswahl und Sprache löschen','Clear local selection and language')}</button>`);
 }
@@ -347,7 +376,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button');
   if(!b) return;
   const d=b.dataset;
-  if (d.film) return showFilm(byId(d.film));
+  if (d.film) return showFilm(filmById(d.film));
   if (d.save) return add(byId(d.save));
   if (d.share) return share(byId(d.share));
   if (d.zoom) return showImage(...shot(byId(d.zoom)));
@@ -398,8 +427,8 @@ function start() {
   const redirect=new Map([['#sets','boxes'],['#accessories','match'],['#accessoires','match'],['#beauty','match'],['#shop','collection'],['#sport-film','sport']]);
   const id=redirect.get(location.hash) || location.hash.slice(1) || p?.id;
   if(id) requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:'instant'}));
-  const screening=byId(params.get('film'));
-  if(screening) showFilm(screening);
+  const screening=filmById(params.get('film'));
+  if(screening) showFilm(screening,false);
   fetch('/api/config').then(r=>r.json()).then(data=>{
     waitlist=data.waitlistEnabled===true;
     if (waitlist && panel.open && $('.bag-nav',panel) && !$('#signup',panel)) {

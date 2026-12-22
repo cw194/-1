@@ -13,6 +13,10 @@ Jedes Set enthält drei magnetisch verbundene Produkte und einen Sleeve nach Wah
 
 Die MP4-Dateien unter `public/assets/the-match.mp4` und `public/assets/match-point.mp4` enthalten H.264 in 720 × 1280 und AAC-Stereo. Die Boutique lädt das Video beim Öffnen des Players. Die Webseite unterstützt Byte-Bereiche für die Wiedergabe.
 
+## Court to Midnight
+
+Der [KI-Fotofilm](https://plus-one-boutique.onrender.com/?film=campaign) begleitet Caro Daur vom Tennisplatz über einen Kaffee bis zum Abendtermin. Das 24 Sekunden lange Hochformat kombiniert Kampagnenmotive, 3D-Produktaufnahmen und Originalmusik. Der Film startet über die Kopfzeile oder das Poster im [Kampagnenbereich](https://plus-one-boutique.onrender.com/#campaign). Beim Aufruf des direkten Links öffnet sich der Player mit den Wiedergabesteuerungen. Film und Poster liegen unter `public/assets/court-to-midnight.mp4` und `public/assets/court-to-midnight.webp`.
+
 ## Lokal starten
 
 Node.js 22 oder 24 genügt. Die Anwendung benötigt keine zusätzlichen Pakete.

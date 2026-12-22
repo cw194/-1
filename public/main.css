@@ -29,11 +29,14 @@ header,header nav,.tools,.tools button,.hero-links,.play,footer,footer nav,.sect
 header{height:var(--bar);position:sticky;top:0;z-index:5;justify-content:space-between;padding:0 3.2vw;background:var(--paper);font-size:14px}
 header nav,.tools{gap:clamp(20px,2.2vw,56px)}
 header nav a,.tools>*{min-height:44px;display:flex;align-items:center}
-header nav a:hover,.campaign-link:hover,footer nav>*:hover,.tools button:hover,.play:hover{opacity:.65}
+header nav a:hover,.watch:hover,footer nav>*:hover,.tools button:hover,.play:hover{opacity:.65}
 .brand{position:absolute;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px}
 .brand img{width:42px}
 .brand span{text-transform:uppercase;font-size:9px;white-space:nowrap;letter-spacing:.16em}
 .menu{display:none}
+.watch{display:flex;align-items:center;gap:7px;min-height:44px;margin-left:auto;margin-right:clamp(20px,2.2vw,56px);white-space:nowrap;color:var(--plum)}
+.watch svg{width:21px;height:21px;padding:3px;border-radius:50%;border:1px solid currentColor}
+.watch-short{display:none}
 .tools button{gap:6px}
 #number{font-variant-numeric:tabular-nums}
 #collection,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -106,10 +109,21 @@ dd{color:#655f59;font-size:clamp(13px,1.02vw,17px);text-align:right}
 .pair figcaption{margin-top:13px;display:flex;justify-content:space-between;align-items:baseline;gap:0 10px;flex-wrap:wrap}
 .pair a{font-size:clamp(16px,1.46vw,25px)}
 .pair small{font-size:14px}
-#campaign{padding:var(--gap) 0 40px}
-.portraits{display:grid;grid-template-columns:repeat(4,1fr)}
-.portraits button{width:100%;overflow:hidden;display:block}
-.portraits figcaption{text-align:center;margin:15px 0 25px;font-size:10px}
+#campaign{padding:clamp(55px,6.5vw,120px) 0 40px}
+#campaign h2{color:var(--plum)}
+#campaign .note{margin:18px 5vw 0}
+.portraits{display:grid;grid-template-columns:1fr 1fr 1.08fr 1fr 1fr;aspect-ratio:5.08 / 1.92;max-width:1840px;margin:auto;background:var(--ink);color:#fff}
+.portraits figure,.portraits button{position:relative;min-width:0;min-height:0}
+.portraits button{width:100%;height:100%;display:block;overflow:hidden}
+.portraits button:focus-visible{outline-offset:-5px}
+.portraits img{position:absolute;inset:0;height:100%}
+.portraits button:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 72%,#0d080685)}
+.portraits figcaption,.poster-text{position:absolute;bottom:clamp(15px,1.8vw,40px);width:100%;text-align:center;pointer-events:none;line-height:1.35;font-variant-numeric:tabular-nums}
+.portraits figcaption{font-size:11px}
+.poster-text{left:0;z-index:1;font-size:clamp(13px,1.1vw,18px)}
+.poster-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;width:clamp(48px,4.6vw,86px);aspect-ratio:1;border:1px solid #fff;background:#15100f42;transition:background .28s,color .28s}
+.poster-play svg{width:47%;height:auto}
+.poster:hover .poster-play,.poster:focus-visible .poster-play{background:var(--paper);color:var(--plum)}
 footer{padding:36px 3.2vw;gap:25px;justify-content:space-between;border-top:var(--line);flex-wrap:wrap;font-size:14px}
 footer nav{flex-wrap:wrap;gap:12px 25px}
 footer img{width:44px}
@@ -169,8 +183,11 @@ noscript video{margin:18px auto;width:min(100%,400px)}
 @media(max-width:760px){
   :root{--pad:5vw;--bar:64px;--gap:65px}
   header{padding:0 5vw;font-size:13px}
-  header nav,.campaign-link{display:none}
+  header nav,.watch-long{display:none}
   .menu{display:flex;align-items:center;width:44px;min-height:44px}
+  .watch{margin:0 auto 0 0;gap:5px}
+  .watch svg{width:18px;height:18px;padding:2px}
+  .watch-short{display:inline}
   .tools{gap:16px}
   .tools button{gap:3px}
   .brand img{width:34px}
@@ -209,9 +226,13 @@ noscript video{margin:18px auto;width:min(100%,400px)}
   .pair small{font-size:12px}
   .title-block{margin-bottom:28px}
   .title-block .eyebrow{font-size:10px}
-  .portraits{grid-template-columns:repeat(2,1fr)}
-  .portraits figcaption{font-size:9px;margin:10px 0 20px}
-  #campaign{padding-bottom:30px}
+  #campaign{padding:52px 0 30px}
+  #campaign .title-block{padding:0 var(--pad)}
+  .portraits{grid-template-columns:1fr 2fr 1fr;grid-template-rows:1fr 1fr;aspect-ratio:9/8}
+  .portraits .poster{grid-area:1/2/3/3}
+  .portraits figure:nth-of-type(2){grid-area:2/1}
+  .portraits figcaption{font-size:9px;bottom:9px}
+  .poster-text{font-size:12px}
   footer{flex-direction:column;gap:22px;text-align:center}
   footer nav{justify-content:center;gap:12px 18px;font-size:13px}
 }
