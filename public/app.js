@@ -58,11 +58,18 @@ const sets = [
 ];
 const byId = id => sets.find(p => p.id === id);
 const campaignFilm = {
-  id:'campaign', title:'Court to Midnight', seconds:14,
-  film:'court-to-midnight-motion', poster:'court-to-midnight',
-  synopsis:['KI-generierter Film mit Originalmusik','AI-generated film with an original score']
+  id:'campaign', title:'Court to Midnight', seconds:15,
+  film:'court-to-midnight-club', poster:'court-to-midnight-club',
+  synopsis:['Club Cut · KI-generierter Film mit Originalmusik','Club Cut · AI-generated film with an original score']
 };
-const filmById = id => id===campaignFilm.id ? campaignFilm : byId(id);
+const shortFilms = [
+  {id:'club', set:byId('sport'), film:'club-sport'},
+  {id:'bordeaux', set:byId('match'), film:'club-beauty'}
+].map(({id,set,film})=>({
+  id, title:set.title, line:set.line, film, poster:film, seconds:7, synopsis:campaignFilm.synopsis
+}));
+const filmById = id => [campaignFilm,...shortFilms,...sets].find(p=>p.id===id);
+const runtime = p => '00:'+String(p.seconds).padStart(2,'0');
 const variant = (p, finish) => p?.variants.find(v => v[0] === finish);
 const selected = Object.fromEntries(sets.map(p=>[p.id, p.variants[p.signature]]));
 const view = {match:'core', sport:'core'};
@@ -84,8 +91,8 @@ const close = icon('M4 4L20 20M4 20L20 4');
 const bagIcon = icon('M4 7.7H20L21 21H3ZM8.5 9V6a3.5 3.5 0 1 1 7 0v3');
 const shareIcon = icon('M12 15V2M7 7L12 2L17 7M7 10H4V22H20V10H17');
 const logo = '<img src="/assets/mark.svg" alt="+1" width="50" height="40">';
-const filmButton = p => `<button type="button" class="play" data-film="${p.id}" aria-label="${p.title} · ${t('Film abspielen','Play film')} · 00:${p.seconds}">${play} Film <span>00:${p.seconds}</span></button>`;
-const filmLabel = () => `${campaignFilm.title} · ${t('KI-generierten Film abspielen','Play AI-generated film')} · 00:${campaignFilm.seconds}`;
+const filmButton = p => `<button type="button" class="play" data-film="${p.id}" aria-label="${p.title} · ${t('Film abspielen','Play film')} · ${runtime(p)}">${play} Film <span>${runtime(p)}</span></button>`;
+const filmLabel = (p=campaignFilm) => `${p.title} · ${t('KI-generierten Film abspielen','Play AI-generated film')} · ${runtime(p)}`;
 function header() {
   $('.skip').textContent=t('Zur Kollektion','Skip to collection');
   $('#header').innerHTML=`<nav aria-label="${t('Hauptmenü','Primary')}">
@@ -204,18 +211,23 @@ function campaign() {
   $('#campaign').innerHTML=`<div class="title-block">
     <span class="eyebrow">${t('Kampagnenfilm','Campaign film')} &nbsp; / &nbsp; Caro Daur</span>
     <h2 id="campaign-title">${campaignFilm.title}</h2>
-    <p>${t('Vom ersten Aufschlag bis ins Blitzlicht. Dazwischen ein Espresso.','From the first serve to the camera flashes. An espresso in between.')}</p>
+    <p>${t('Club an der Tennistasche. Bordeaux im Blitzlicht. Zwei Trios in 15 Sekunden.','Club on the tennis bag. Bordeaux after dark. Two trios in 15 seconds.')}</p>
   </div>
   <div class="portraits">
     ${frames[0]}${frames[1]}
     <button class="poster" type="button" data-film="campaign" aria-label="${filmLabel()}" aria-haspopup="dialog">
       <img loading="lazy" src="${asset(campaignFilm.poster)}" width="720" height="1280" alt="">
       <span class="poster-play">${play}</span>
-      <span class="poster-text">${t('Film ansehen','Watch film')} &nbsp; 00:${campaignFilm.seconds}</span>
+      <span class="poster-text">${t('Film ansehen','Watch film')} &nbsp; ${runtime(campaignFilm)}</span>
     </button>
     ${frames[2]}${frames[3]}
   </div>
-  <p class="note">${tr(campaignFilm.synopsis)}</p>`;
+  <nav class="short-films" aria-label="${t('Kurzfilme','Short films')}">
+    ${shortFilms.map(p=>`<a class="play" href="/?film=${p.id}" data-film="${p.id}" aria-label="${p.line} · ${filmLabel(p)}" aria-haspopup="dialog">
+      ${play} ${p.line} <span>/ &nbsp;${runtime(p)}</span>
+    </a>`).join('')}
+  </nav>
+  <p class="note">${t('KI-generierte Filme mit Originalmusik','AI-generated films with an original score')}</p>`;
 }
 function render() {
   document.documentElement.lang=en?'en':'de';
@@ -244,12 +256,12 @@ function menu() {
     <a href="/konzept">${t('Markenbuch','Brand book')} ↗</a></nav>`);
 }
 function showFilm(p, fromClick=true) {
-  const title=p.title+' · 00:'+p.seconds;
+  const title=p.title+' · '+runtime(p);
   cinema.className='movie';
   cinema.innerHTML=`<div class="screen">
     <div class="cinema-head"><h2 id="filmTitle">${title}</h2>${dismiss()}</div>
     <video src="/assets/${p.film}.mp4" playsinline controls poster="${asset(p.poster)}" aria-label="${title}" width="720" height="1280"></video>
-    <div class="cinema-bottom"><span>${tr(p.synopsis)}</span><a class="under" href="/assets/${p.film}.mp4" download>MP4 ↓</a></div>
+    <div class="cinema-bottom"><span>${tr(p.synopsis)}</span><a class="under" href="/assets/${p.film}.mp4?download=1" download aria-label="${t(p.title+' als MP4 herunterladen','Download '+p.title+' as MP4')}">MP4 ↓</a></div>
   </div>`;
   cinema.showModal();
   // Only an explicit play action should start the soundtrack.
@@ -269,7 +281,11 @@ function stopFilm() {
     video.pause();
     video.removeAttribute('src');
     video.load();
-    if (new URLSearchParams(location.search).has('film')) history.replaceState(null,'','/'+location.hash);
+    const url=new URL(location.href);
+    if(url.searchParams.has('film')) {
+      url.searchParams.delete('film');
+      history.replaceState(null,'',url);
+    }
   }
   cinema.replaceChildren();
 }
@@ -369,6 +385,13 @@ document.addEventListener('click',e=>{
   }
   const link=e.target.closest('a');
   if (link) {
+    if(link.dataset.film && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button===0) {
+      e.preventDefault();
+      const url=new URL(location.href);
+      url.searchParams.set('film',link.dataset.film);
+      history.replaceState(null,'',url);
+      return showFilm(filmById(link.dataset.film));
+    }
     if(panel.open) panel.close();
     if (link.getAttribute('href').startsWith('#') && location.search) history.replaceState(null,'','/'+location.hash);
     return;

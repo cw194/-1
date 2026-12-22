@@ -15,7 +15,14 @@ Die MP4-Dateien unter `public/assets/the-match.mp4` und `public/assets/match-poi
 
 ## Court to Midnight
 
-Der [KI-generierte Kampagnenfilm](https://plus-one-boutique.onrender.com/?film=campaign) begleitet Caro Daur vom Tennisplatz über einen Espresso bis zum Abendtermin. Der Hochformatfilm mit Originalmusik startet über die Kopfzeile oder das Poster im [Kampagnenbereich](https://plus-one-boutique.onrender.com/#campaign). Beim Aufruf des direkten Links öffnet sich der Player mit den Wiedergabesteuerungen. Film und Poster liegen unter `public/assets/court-to-midnight-motion.mp4` und `public/assets/court-to-midnight.webp`.
+Der [KI-generierte Club Cut](https://plus-one-boutique.onrender.com/?film=campaign) zeigt beide Trios in 15 Sekunden. Zu einem eigenen Beat wechseln Nahaufnahmen der Produkte mit Caros Weg vom Tennisplatz bis zum Abendtermin. Der Hochformatfilm startet über die Kopfzeile oder das Poster im [Kampagnenbereich](https://plus-one-boutique.onrender.com/#campaign). Der direkte Link öffnet den Player pausiert.
+
+Film und Poster liegen unter `public/assets/court-to-midnight-club.mp4` und `public/assets/court-to-midnight-club.webp`. Der [MP4-Download](https://plus-one-boutique.onrender.com/assets/court-to-midnight-club.mp4?download=1) verwendet den Parameter `?download=1`. Damit liefert der Server die Datei als Anhang aus.
+
+Unter dem Poster stehen zwei KI-generierte Kurzfilme mit je sieben Sekunden. Die Direktlinks öffnen den gleichen Player wie der Kampagnenfilm.
+
+- [Sport · The Match Point](https://plus-one-boutique.onrender.com/?film=club) mit dem Sleeve Club. Die Dateien heißen `club-sport.mp4` und `club-sport.webp`.
+- [Beauty · The Match Trio](https://plus-one-boutique.onrender.com/?film=bordeaux) mit dem Sleeve Bordeaux. Die Dateien heißen `club-beauty.mp4` und `club-beauty.webp`.
 
 ## Lokal starten
 

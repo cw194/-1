@@ -112,6 +112,28 @@ test('campaign films support partial playback and seeking', async t => {
   assert.equal(await page.text(), 'home');
 });
 
+test('MP4 links trigger a named download only when explicitly requested', async t => {
+  const { send, root } = await fixture(t, false);
+  const url = '/assets/court-to-midnight-club.mp4';
+  const data = Buffer.from('mock film');
+  await mkdir(join(root, 'assets'));
+  await writeFile(join(root, url), data);
+  for (const path of [url, url + '?download=0', '/app.js?download=1']) {
+    const head = await send(path, { method: 'HEAD' });
+    assert.equal(head.status, 200);
+    assert.equal(head.headers.get('content-disposition'), null);
+  }
+  const download = await send(url + '?download=1');
+  assert.equal(download.status, 200);
+  assert.equal(download.headers.get('content-disposition'), 'attachment; filename="court-to-midnight-club.mp4"');
+  assert.equal(download.headers.get('content-type'), 'video/mp4');
+  assert.deepEqual(Buffer.from(await download.arrayBuffer()), data);
+  const resume = await send(url + '?download=1', { headers: { Range: 'bytes=3-' } });
+  assert.equal(resume.status, 206);
+  assert.equal(resume.headers.get('content-disposition'), download.headers.get('content-disposition'));
+  assert.deepEqual(Buffer.from(await resume.arrayBuffer()), data.subarray(3));
+});
+
 const match = { id: 'match', finish: 'Liquid Silver', quantity: 1 };
 const sport = { id: 'sport', finish: 'Club', quantity: 2 };
 

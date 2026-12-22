@@ -2,7 +2,7 @@ import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
 import { access, constants, mkdir, realpath, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { createHash, randomUUID } from 'node:crypto';
-import { extname, isAbsolute, join, sep } from 'node:path';
+import { basename, extname, isAbsolute, join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pipeline } from 'node:stream/promises';
 
@@ -129,8 +129,9 @@ async function serve(req, res) {
     "font-src 'self' data:", "object-src 'none'", "base-uri 'none'", "form-action 'self'", "frame-ancestors 'self'"
   ].join('; '));
 
+  const [rawPath, query] = req.url.split('?', 2);
   let path;
-  try { path = decodeURIComponent(req.url.split('?')[0]); }
+  try { path = decodeURIComponent(rawPath); }
   catch { return json(res, 400, { error: 'invalid_url' }); }
   if (!path.startsWith('/') || path.includes('\\') || path.includes('\0') || path.split('/').some(s => s.startsWith('.')))
     return json(res, 404, { error: 'not_found' });
@@ -157,6 +158,10 @@ async function serve(req, res) {
   res.setHeader('ETag', etag);
   const video = type.startsWith('video/');
   if (video) res.setHeader('Accept-Ranges', 'bytes');
+  if (type === 'video/mp4' && new URLSearchParams(query).get('download') === '1') {
+    const name = basename(file).replace(/[^a-zA-Z0-9._-]/g, '_');
+    res.setHeader('Content-Disposition', `attachment; filename="${name}"`);
+  }
   if (req.headers['if-none-match'] === etag) return res.writeHead(304).end();
   // Our weak ETag cannot validate If-Range. Send the full file in that case.
   if (video && req.method === 'GET' && req.headers.range && !req.headers['if-range']) {
