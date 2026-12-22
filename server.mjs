@@ -133,6 +133,16 @@ async function signup(req, res) {
   json(res, 200, { ok: true });
 }
 
+// Ignore unknown units and multi-range requests. The browser only needs one
+// inclusive byte interval at a time for initial playback and seeking.
+function videoRange(header, size) {
+  const parts = /^bytes=(\d*)-(\d*)$/i.exec(header);
+  if (!parts || !(parts[1] || parts[2])) return null;
+  const start = parts[1] ? Number(parts[1]) : Math.max(0, size - Number(parts[2]));
+  const end = parts[1] && parts[2] ? Math.min(Number(parts[2]), size - 1) : size - 1;
+  return { start, end };
+}
+
 async function serve(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -169,7 +179,26 @@ async function serve(req, res) {
   const etag = 'W/"' + info.size + '-' + Math.trunc(info.mtimeMs) + '"';
   res.setHeader('Cache-Control', 'public, no-cache');
   res.setHeader('ETag', etag);
+  const video = type.startsWith('video/');
+  if (video) res.setHeader('Accept-Ranges', 'bytes');
   if (req.headers['if-none-match'] === etag) return res.writeHead(304).end();
+  // Our weak ETag cannot validate If-Range. Send the full file in that case.
+  if (video && req.method === 'GET' && req.headers.range && !req.headers['if-range']) {
+    const range = videoRange(req.headers.range, info.size);
+    if (range) {
+      const { start, end } = range;
+      if (start > end) {
+        return res.writeHead(416, {
+          'Content-Range': `bytes */${info.size}`, 'Content-Length': 0
+        }).end();
+      }
+      res.writeHead(206, {
+        'Content-Type': type, 'Content-Length': end - start + 1,
+        'Content-Range': `bytes ${start}-${end}/${info.size}`
+      });
+      return pipeline(createReadStream(file, range), res);
+    }
+  }
   res.writeHead(200, { 'Content-Type': type, 'Content-Length': info.size });
   if (req.method === 'HEAD') return res.end();
   await pipeline(createReadStream(file), res);

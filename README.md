@@ -11,6 +11,10 @@ Die zweisprachige Boutique und das deutschsprachige Markenbuch sind eine öffent
 - The Fold Set kostet 99 €, The Bronze Set 55 € und The Lip Set 69 €. The Full Set enthält alle vier Kosmetikprodukte für 139 €. The Wardrobe für 319 € ergänzt sie um vier Fold-Hüllen in einer gemeinsamen Farbe und die Pocket Brush. Die Einzelpreise ergeben zusammen 365 €.
 - `/#accessories`, `/#sets` und `/konzept#accessoires` führen zur jeweiligen Auswahl. Beispiele für direkte Produktlinks sind `/?product=wardrobe&finish=Ink`, `/?product=tint&finish=Havana` und `/?product=claw&finish=Havana`.
 
+## +1 Sport
+
+Der Produktfilm „The Match Point“ lässt sich über den Einstieg, [Sport](https://plus-one-boutique.onrender.com/#sport) und [das Markenbuch](https://plus-one-boutique.onrender.com/konzept#sport) starten. Die 24 Sekunden lange MP4-Datei mit H.264 und AAC liegt unter `public/assets/match-point.mp4`. Der Server unterstützt einzelne Byte-Bereiche für die Videowiedergabe. Die vier zusätzlichen KI-Motive verteilen sich auf die Sportserie und die Abendkampagne. Das Sport-Trio ist ein Kampagnenentwurf und gehört nicht zu den bestellbaren Sets.
+
 ## Lokal starten
 
 Node.js 22 oder 24 genügt. Die Anwendung benötigt keine zusätzlichen Pakete.

@@ -130,6 +130,9 @@ td a.featured:after,td a:hover:after{outline:1px solid;outline-offset:3px}
 .palette li:last-child{background:var(--ink)}
 .palette span{font-size:clamp(11px,1vw,23px);letter-spacing:.04em}
 .film{position:relative}
+.sport{background:#123d2e;color:var(--paper);padding:clamp(30px,5vw,110px) var(--edge)}
+.sport video{display:block;width:min(100%,40vh);width:min(100%,40svh);height:auto;margin:auto}
+@media(max-width:670px){.feature.sport{grid-template-columns:1fr}.feature.sport .copy{padding:30px 0 0}}
 .film img{height:53vw;object-position:50% 32%}
 .evidence{grid-template-columns:repeat(3,minmax(0,1fr))}
 .timeline{align-items:flex-start;grid-template-columns:3fr 5fr;gap:5vw}

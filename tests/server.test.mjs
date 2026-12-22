@@ -35,7 +35,7 @@ async function fixture(t, enabled) {
     method: 'POST', headers: { 'Content-Type': 'application/json', ...extraHeaders },
     body: typeof body === 'string' ? body : JSON.stringify(body)
   });
-  return { send, post, dir: join(path, 'waitlist') };
+  return { send, post, root, dir: join(path, 'waitlist') };
 }
 
 test('demo mode, page routing and asset caching', async t => {
@@ -58,6 +58,58 @@ test('demo mode, page routing and asset caching', async t => {
   assert.equal(disabled.status, 503);
   assert.deepEqual(await disabled.json(), { error: 'waitlist_disabled' });
   await assert.rejects(readdir(dir), { code: 'ENOENT' });
+});
+
+test('campaign films support partial playback and seeking', async t => {
+  const { send, root } = await fixture(t, false);
+  const data = Buffer.from([0, 0, 0, 24, 102, 116, 121, 112, 255, 0]);
+  await mkdir(join(root, 'assets'));
+  const url = '/assets/match-point.mp4';
+  await writeFile(join(root, url), data);
+  await writeFile(join(root, 'clip.webm'), data);
+  const head = await send(url, { method: 'HEAD', headers: { Range: 'bytes=0-1' } });
+  assert.equal(head.status, 200);
+  assert.equal(head.headers.get('accept-ranges'), 'bytes');
+  assert.equal(head.headers.get('content-length'), '10');
+  assert.equal(head.headers.get('content-type'), 'video/mp4');
+  assert.equal(await head.text(), '');
+  const etag = head.headers.get('etag');
+  assert.ok(etag);
+  for (const [range, start, end] of [
+    ['bytes=0-1', 0, 1], ['bytes=3-5', 3, 5], ['bytes=7-', 7, 9],
+    ['bytes=-4', 6, 9], ['bytes=-99', 0, 9], ['bytes=9-99', 9, 9]
+  ]) {
+    const res = await send(url, { headers: { Range: range } });
+    assert.equal(res.status, 206, range);
+    assert.equal(res.headers.get('content-type'), 'video/mp4');
+    assert.equal(res.headers.get('accept-ranges'), 'bytes');
+    assert.equal(res.headers.get('etag'), etag);
+    assert.equal(res.headers.get('content-range'), `bytes ${start}-${end}/10`);
+    assert.equal(res.headers.get('content-length'), String(end - start + 1));
+    assert.deepEqual(Buffer.from(await res.arrayBuffer()), data.subarray(start, end + 1));
+  }
+  for (const range of ['bytes=10-', 'bytes=8-5', 'bytes=-0']) {
+    const res = await send(url, { headers: { Range: range } });
+    assert.equal(res.status, 416, range);
+    assert.equal(res.headers.get('content-range'), 'bytes */10');
+    assert.equal(await res.text(), '');
+  }
+  for (const headers of [{}, { Range: 'bytes=0-1,4-5' }, { Range: 'items=1-2' },
+    { Range: 'bytes=1-2', 'If-Range': etag }]) {
+    const res = await send(url, { headers });
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('content-range'), null);
+    assert.deepEqual(Buffer.from(await res.arrayBuffer()), data);
+  }
+  const cached = await send(url, { headers: { Range: 'bytes=0-1', 'If-None-Match': etag } });
+  assert.equal(cached.status, 304);
+  const webm = await send('/clip.webm', { headers: { Range: 'bytes=0-1' } });
+  assert.equal(webm.status, 206);
+  assert.equal(webm.headers.get('content-type'), 'video/webm');
+  assert.equal((await webm.arrayBuffer()).byteLength, 2);
+  const page = await send('/', { headers: { Range: 'bytes=0-1' } });
+  assert.equal(page.status, 200);
+  assert.equal(await page.text(), 'home');
 });
 
 test('each launch product and every valid combination can be saved', async t => {

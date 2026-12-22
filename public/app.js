@@ -96,6 +96,8 @@ const goBtn=(act,title)=>button(act,title,'textlink');
 const swatch=(key,val)=>`<i aria-hidden="true" style="--tone:${shades[key][val][0]}"></i>`;
 
 const photolabels={
+ dressing:['Caro Daur legt vor dem Spiegel einen Ohrring an','Caro Daur putting on an earring at the mirror'],
+ taxi:['Caro Daur lacht auf der Rückbank eines Taxis','Caro Daur laughing in the back of a cab'],
  wake:['Eisblaue Pumpflasche mit durchsichtiger Schutzkappe','Ice blue pump bottle with clear cap'],
  brush:['Geschlossene Pocket Brush mit geschwungenem Metall-Sleeve','Capped Pocket Brush with its curved metal sleeve'],
  brushopen:['Geöffneter Puderpinsel mit Schutzkappe daneben','Open powder brush with cap alongside'],
@@ -149,7 +151,7 @@ function tile(id){
 }
 function header(){
  $('#header').innerHTML=`<nav class="major" aria-label="${t('Hauptmenü','Main menu')}">
- <a href="#collection">Beauty</a><button data-act="goto:accessories">${t('Accessoires','Accessories')}</button><a href="#sets">Sets</a><a href="#campaign">${t('Kampagne','Campaign')}</a>
+ <a href="#collection">Beauty</a><button data-act="goto:accessories">${t('Accessoires','Accessories')}</button><a href="#sets">Sets</a><a href="#sport">Sport</a><a href="#campaign">${t('Kampagne','Campaign')}</a>
  </nav><div class="minor">${small('menu','menu',t('Menü','Menu'))}${small('search','search',t('Suchen','Search'))}</div>
  ${mark()}<nav class="utilities" aria-label="${t('Optionen','Options')}">
  <button class="lang" data-act="language" aria-label="${t('Switch to English','Auf Deutsch umstellen')}">${en?'EN':'DE'} / €</button>
@@ -162,11 +164,53 @@ function headerScroll(){
  $('#header').classList.toggle('scrolled',window.scrollY>70);
 }
 window.addEventListener('scroll',headerScroll,{passive:true});
+const playIcon='<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M6 3.9a.8.8 0 0 1 1.21-.69l13 8.1a.81.81 0 0 1 0 1.38l-13 8.1A.8.8 0 0 1 6 20.1Z"/></svg>';
+function sportSection(){
+ const credit=t('KI-Kampagnenmotive','AI campaign imagery');
+ const label=t('Sportfilm abspielen, 24 Sekunden','Play sport film, 24 seconds');
+ return `<section id="sport" class="sport" aria-labelledby="sportTitle">
+ <div class="sport-intro">
+  <div><span class="eyebrow">+1 Sport</span><h2 id="sportTitle">The <em>Match Point</em></h2></div>
+  <p id="sportText">${t('Mini-Deo und Haarstick klicken zusammen. Der Parfum-Pen rastet hinten ein. Welcher der sechs Sleeves kommt an deine Tasche?', 'Mini deodorant and hair stick click together. The perfume pen snaps onto the back. Which of the six sleeves goes on your bag?')}</p>
+ </div>
+ <div class="court">
+  <div class="court-still">${img('court',t('Caro Daur mit dem grünen Club-Sleeve an der Tennistasche','Caro Daur with the green Club sleeve on her tennis bag'))}</div>
+  <div class="reel">
+   <video id="sportFilm" playsinline controls preload="none" width="720" height="1280" aria-label="The Match Point · +1 Sport" aria-describedby="sportText" src="assets/match-point.mp4" hidden></video>
+   <button class="reel-start" data-act="film" aria-label="${label}">
+    ${img('club-cover','')}
+    <span class="reel-caption"><span class="reel-play">${playIcon}</span>${t('Film ansehen','Watch film')} <span>00:24</span></span>
+   </button>
+   <a class="reel-fallback" hidden href="assets/match-point.mp4">${t('Film direkt öffnen','Open film directly')} ↗</a>
+  </div>
+  <div class="court-still">${img('midday',t('Caro nach dem Match im Schatten der Schlägersaiten','Caro after the match, a racquet casting a shadow across her face'))}<span class="credit">${credit}</span></div>
+ </div></section>`;
+}
+function playFilm(fromCover){
+ const video=$('#sportFilm'), start=$('.reel-start'), link=$('.reel-fallback');
+ start.hidden=true;
+ video.hidden=false;
+ video.onerror=()=>{link.hidden=false};
+ if(fromCover){
+   if(location.hash!=='#sport')history.replaceState(null,'','#sport');
+   video.scrollIntoView({block:'center',behavior:'instant'});
+ }
+ video.focus({preventScroll:true});
+ video.play().catch(()=>{if(video.error)link.hidden=false});
+}
+const filmVisibility=window.IntersectionObserver && new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries){
+   if(!isIntersecting&&!document.fullscreenElement&&!target.webkitDisplayingFullscreen&&!target.paused)target.pause();
+ }
+});
 function scene(){
+ filmVisibility?.disconnect();
+ $('#sportFilm')?.pause();
  $('#store').innerHTML=`<section class="cover" id="home">
  ${img('film',t('KI-Kampagne mit Caro Daur am Meer','AI campaign with Caro Daur by the sea'),'film',true)}
  <div class="covertext"><h1>${img('mark','+1','',true)}<span>by Caro Daur</span></h1>
- <p>Beauty on the run.</p>${goBtn('goto:collection',t('Kollektion entdecken','Discover the collection'))}</div>
+ <p>Beauty on the run.</p><div class="cover-actions">${goBtn('goto:collection',t('Kollektion entdecken','Discover the collection'))}
+ <button class="cover-play" data-act="film:hero" aria-label="${t('Sportfilm ansehen, 24 Sekunden','Watch sport film, 24 seconds')}">${playIcon}${t('Sportfilm','Sport film')}</button></div></div>
  <span class="credit">${t('KI-Kampagnenmotiv','AI campaign image')}</span></section>
  <section id="collection" class="catalog">
  <div class="sect"><h2>Beauty</h2>${goBtn('goto:sets',t('Alle Sets','All sets'))}</div>
@@ -176,6 +220,7 @@ function scene(){
  <div class="storytext"><h2>The Match</h2><p>${t('Das Plus auf die Wangen, die Eins auf die Lippen. Drei Blushtöne und vier getönte Peptid-Balms. Du entscheidest, welche beiden zusammenklicken.','A plus on your cheeks, a one on your lips. Three blushes and four tinted peptide balms. You choose which two click together.')}</p>
  <div class="pairs">${looks.map(([a,b],n)=>`<button data-act="look:${n}"><span class="chip" style="--one:${shades.cheek[a][0]};--two:${shades.lip[b][0]}"></span>${a} × ${b}${icon('right',17)}</button>`).join('')}</div>
  ${goBtn('open:match',t('Duo zusammenstellen','Build your duo')+' · '+money(55))}</div></section>
+ ${sportSection()}
  <section class="clawstory" id="claw">
  <div class="clawphotos"><button data-act="clawphoto:1" aria-label="${alt('clawhair')}">${img('clawhair',alt('clawhair'))}</button><button data-act="clawphoto:2" aria-label="${alt('clawbag')}">${img('clawbag',alt('clawbag'))}</button></div>
  <div class="clawcopy"><h2>The Claw</h2><p>${t('Ein Plus aus zwei geschwungenen Acetatbändern. Heute im Haar, morgen am Taschenhenkel.','Two sculpted acetate ribbons form a plus. In your hair today, on your bag tomorrow.')}</p>${goBtn('open:claw',t('Drei Farben entdecken','Discover three colours'))}</div></section>
@@ -188,6 +233,7 @@ function scene(){
  <div class="catalog"><div class="sect"><h2>${t('Weitere Sets','More sets')}</h2></div><div class="grid">${sets.slice(1).map(tile).join('')}</div></div></section>
  <section id="campaign" class="campaign"></section>`;
  accessoriesSection();campaignSection();
+ filmVisibility?.observe($('.reel'));
 }
 const categories=()=>[['all',t('Alle','All')],['match','The Match'],['pen','Lip Pen'],['wake','Wake Me Up'],['bronze','Soft Bronze'],['claw',t('Haare','Hair')]];
 function accessoriesSection(){
@@ -199,6 +245,8 @@ function accessoriesSection(){
  if(filter!=='all')$('#accessories .filters').scrollLeft=prevScroll;
 }
 const campaignScenes=()=>[
+ ['dressing','19:08',t('Fast fertig.', 'Almost ready.'),t('Der zweite Ohrring fehlt noch. Die Lippen sind schon fertig. Rosewood für die Kontur, Satin für den Glanz.', 'One earring to go. Lips are already done. Rosewood for the line, Satin for the shine.')],
+ ['taxi','20:46',t('„Bin gleich da.“','“Two minutes away.”'),t('Die erste Sprachnachricht bringt Caro zum Lachen. Die zweite verrät, wer heute ihre Begleitung ist.', 'The first voice note makes Caro laugh. The second gives away who her plus one is tonight.')],
  ['night','21:12',t('„Nur bis zehn.“','“Just until ten.”'),t('Caro nimmt Poplin für die Wangen. Welche Farbe kommt auf die Lippen? Das entscheidet ihre beste Freundin.','Caro picks Poplin for her cheeks. Her best friend gets to choose what goes on her lips.')],
  ['dance','23:36',t('Hände frei.','Hands free.'),t('Die Tasche bleibt am Tisch. Das Duo kommt mit dem separaten Clip an den Blazer ihres Tanzpartners.','The bag stays at the table. The duo clips onto her dance partner’s blazer with the optional pocket clip.')],
  ['after','01:43',t('„Noch einen Song.“','“One more song.”'),t('Satin auf den Lippen. Eine kurze Pause vor dem Spiegel, dann zurück auf die Tanzfläche.','Satin on the lips. A minute in front of the mirror, then back on the dance floor.')]
@@ -208,7 +256,7 @@ function campaignSection(){
  $('#campaign').innerHTML=`<div class="campaign-photo">${img(photoKey,alt(photoKey),'still photo-'+photoKey)}<span class="credit">${t('KI-Kampagnenmotiv','AI campaign image')}</span></div>
  <div class="storytext"><div class="clock">${scenes.map(([x,v],i)=>`<button data-act="time:${i}" aria-pressed="${campaign===i}">${v}</button>`).join('')}</div>
  <h2>${h}</h2><p>${desc}</p>
- ${campaign===1?goBtn('open:clip',t('Zum Clip','View clip')):goBtn('look:0',t('Zum Look','See the look'))}
+ ${photoKey==='dance'?goBtn('open:clip',t('Zum Clip','View clip')):photoKey==='dressing'?goBtn('open:lipset',t('Zum Lip Set','See the Lip Set')):goBtn('look:0',t('Zum Look','See the look'))}
  <div class="arrows">${small('story:-1','left',t('Zurück','Back'))}${small('story:1','right',t('Weiter','Next'))}</div></div>`;
 }
 function footer(){
@@ -220,6 +268,7 @@ function render(){
 }
 const xButton=()=>small('close','close',t('Schließen','Close'),'close');
 function show(type,html,label,keep=false){
+ $('#sportFilm')?.pause();
  
  const scroll=drawer.scrollTop,infoScroll=$('.panel-info',drawer)?.scrollTop||0;
  mode=type;
@@ -240,7 +289,7 @@ drawer.addEventListener('click',ev=>{
 });
 
 function mobileMenu(){
- const opts=[['goto:collection','Beauty'],['goto:accessories',t('Accessoires','Accessories')],['goto:sets','Sets'],['goto:campaign',t('Kampagne','Campaign')],['info',t('Fragen & Antworten','FAQ')],['language',en?'Deutsch / €':'English / €']];
+ const opts=[['goto:collection','Beauty'],['goto:accessories',t('Accessoires','Accessories')],['goto:sets','Sets'],['goto:sport','+1 Sport'],['goto:campaign',t('Kampagne','Campaign')],['info',t('Fragen & Antworten','FAQ')],['language',en?'Deutsch / €':'English / €']];
  show('side menu',opts.map(([a,b])=>button(a,b,'menurow')).join('')+'<a class="menurow" data-guide href="/konzept">Brand Guide '+icon('external')+'</a>',t('Menü','Menu'));
 }
 function search(){
@@ -440,7 +489,12 @@ function clickAction(act,trigger){
   case 'language':exit();en=!en;local.write('language',en?'en':'de');render();break;
   case 'goto':if(x==='accessories'){filter='all';accessoriesSection()}goTo(x);break;
   case 'filter':filter=x;accessoriesSection();break;
-  case 'time':case 'story':campaign=a==='time'?k:(campaign+k+3)%3;campaignSection();break;
+  case 'film':playFilm(x==='hero');break;
+  case 'time':case 'story':{
+   const count=campaignScenes().length;
+   campaign=a==='time'?k:(campaign+k+count)%count;
+   campaignSection();break;
+  }
   case 'open':pick(x,selected[x]);break;
   case 'clawphoto':pick('claw',{finish:'Havana'});changePicture(k);break;
   case 'companion':pick(x,choice);break;

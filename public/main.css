@@ -38,6 +38,37 @@ em{font-family:Gar,Georgia,serif;font-weight:400;letter-spacing:-.045em;font-siz
 .covertext h1 span{display:block;text-transform:uppercase;font:400 clamp(10px,1vw,18px)/1.3 DM,sans-serif;margin:1.1vw 0 0;letter-spacing:.25em;padding-left:.25em}
 .covertext p{font:italic 400 clamp(45px,4.9vw,110px)/1.02 Gar,Georgia,serif;letter-spacing:-.058em;margin:3vw auto 1.7vw}
 .covertext .textlink{border-color:#ffffffa8}
+.cover-actions,.cover-play,.reel-caption,.reel-play{display:flex;align-items:center}
+.cover-play{min-height:44px;margin-left:clamp(18px,2.1vw,36px);font-size:15px}
+.cover-play svg{margin-right:7px;transition:transform .28s}
+.cover-play:hover svg{transform:scale(1.2)}
+.sport{--reel-height:min(46.25vw,80vh);--reel-height:min(46.25vw,80svh);padding:clamp(42px,4vw,85px) var(--g) 0;color:#113e30}
+.sport-intro{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:clamp(24px,2.2vw,52px)}
+.sport-intro .eyebrow{display:block;font-weight:700;letter-spacing:.16em;margin:0 0 11px 3px}
+.sport-intro h2{font-size:clamp(40px,4.7vw,100px);letter-spacing:-.06em;line-height:1}
+.sport-intro p{width:36%;max-width:29em;font-size:clamp(15px,1.14vw,21px);line-height:1.47;padding-bottom:.12em}
+.court{display:grid;grid-template-columns:1fr calc(var(--reel-height) * .5625) 1fr;grid-template-rows:100%;gap:clamp(5px,.7vw,16px);height:var(--reel-height)}
+.court-still,.reel{position:relative;min-width:0;min-height:0;overflow:hidden;background:#183c2b}
+.reel video,.reel-start,.reel-start img{display:block;width:100%;height:100%}
+.reel-start{position:relative;overflow:hidden}
+.reel-start:focus-visible{outline:2px solid white;outline-offset:-4px}
+.reel-start img{transition:transform .8s cubic-bezier(.16,.76,.35,1)}
+.reel-caption{position:absolute;inset:auto 0 0;padding:24% 7% 7%;background:linear-gradient(transparent,#051a10c4);color:#fff;font-size:clamp(14px,1.18vw,22px)}
+.reel-play{border:1px solid #fff9;border-radius:50%;width:clamp(36px,3.3vw,64px);aspect-ratio:1;justify-content:center;margin-right:5%;transition:background .3s,color .3s}
+.reel-play svg{width:44%;height:44%}
+.reel-caption span:last-child{margin-left:auto;font-size:.85em;font-variant-numeric:tabular-nums}
+.reel-fallback{position:absolute;top:44%;left:0;right:0;color:white;background:#143a2ee8;padding:18px;text-align:center;text-decoration:underline}
+.court-still:first-child img{object-position:50% 32%}
+.court-still .credit{opacity:1;right:14px;bottom:15px;text-shadow:0 1px 5px #000,0 0 8px #000}
+@media(hover:hover){
+ .reel-start:hover .reel-play{color:#10372a;background:#fff}
+ .reel-start:hover img{transform:scale(1.035)}
+}
+@media(min-width:681px) and (max-width:990px){
+ .sport-intro p{width:46%;font-size:14px}
+ .court-still .credit{font-size:8px;right:8px;bottom:8px}
+ .reel-caption{padding-inline:6%;font-size:13px}
+}
 .credit{position:absolute;right:1.9vw;bottom:1.4vw;font-size:9px;letter-spacing:.07em;color:#fff;opacity:.8;text-shadow:0 1px 5px #0006}
 .catalog{padding:clamp(50px,5vw,116px) var(--g) clamp(70px,6.5vw,150px)}
 .sect,.cardname,.foothead{justify-content:space-between}
@@ -118,6 +149,8 @@ em{font-family:Gar,Georgia,serif;font-weight:400;letter-spacing:-.045em;font-siz
 .campaign .storytext{position:relative}
 .campaign h2{font:italic 400 clamp(55px,6.6vw,145px)/.95 Gar,Georgia,serif;letter-spacing:-.052em}
 .clock{margin-bottom:3.8vw}.clock button{color:#c3b9b1;font-size:15px}
+.clock{max-width:100%;flex-wrap:wrap}
+.clock button+button{margin-left:clamp(13px,1.6vw,32px)}
 .arrows{margin:4vw 0 0 -12px}.arrows button{width:52px}
 #footer{padding:5vw var(--g) 30px}
 .foothead{padding-bottom:5vw}.foothead .logo{width:6vw}.foothead p{font-size:4.7vw;letter-spacing:-.06em}
@@ -227,7 +260,7 @@ dialog.product[open]{display:grid;grid-template-columns:52% 48%;position:fixed;i
 .complements svg{margin-left:7px}
 @media(min-width:1650px){:root{--bar:88px}#header,.filters button,.textlink,.primary{font-size:17px}.primary{min-height:60px}}
 @media(max-width:1110px){
- :root{--g:3vw;--bar:70px}#header{font-size:14px}.major>*+*{margin-left:20px}
+ :root{--g:3vw;--bar:70px}#header{font-size:14px}.major>*+*{margin-left:1.65vw}
  .gear{grid-template-columns:repeat(4,minmax(0,1fr))}.storytext{padding:4vw 5.2vw}
  .cardname{font-size:17px}.cardname span{font-size:13px}
  .clawcopy{grid-template-columns:1fr 1.15fr .85fr}.clawcopy p{font-size:15px}
@@ -266,6 +299,20 @@ dialog.product[open]{display:grid;grid-template-columns:52% 48%;position:fixed;i
  .covertext h1 span{font-size:9px;letter-spacing:.18em;margin-top:10px}
  .covertext p{font-size:clamp(35px,10.8vw,60px);margin:15px 0 9px;line-height:.96}
  .covertext .textlink{font-size:14px;padding:8px 0}
+ .cover-play{font-size:14px;margin-left:20px}.cover-play svg{width:15px;margin-right:5px}
+ .sport{padding-top:36px}
+ .sport-intro{display:block;margin-bottom:19px}
+ .sport-intro .eyebrow{margin:0 0 10px 1px;font-size:10px}
+ .sport-intro h2{font-size:clamp(36px,10.75vw,57px)}
+ .sport-intro p{width:auto;margin-top:12px;line-height:1.42}
+ .court{height:auto;grid-template-columns:1fr 1fr;grid-template-rows:min(161.42vw,73vh) 56vw;grid-template-rows:min(161.42vw,73svh) 56vw;gap:6px}
+ .court-still .credit{right:7px;bottom:6px;font-size:7px;letter-spacing:.035em}
+ .reel{grid-area:1/1/2/-1;width:100%;background:#0d3025}
+ .reel-start img{object-position:50% 55%}
+ .reel-caption{padding:21% 6% 6%;font-size:16px}
+ .reel-play{width:46px}
+ .clock button{font-size:14px}
+ .clock button+button{margin-left:clamp(12px,4.4vw,23px)}
  .credit{font-size:8px;right:12px;bottom:12px}
  .catalog{padding:36px var(--g) 49px}
  .grid,.gear,.gear.short{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 2.8vw}
@@ -327,6 +374,8 @@ dialog.product[open]{display:grid;grid-template-columns:52% 48%;position:fixed;i
  .controls{gap:10px}
 }
 @media(max-width:370px){
+ .cover-play{margin-left:14px;font-size:13px}.covertext .textlink svg{margin-left:10px}
+ .clock button+button{margin-left:12px}
  .cardname{font-size:15px}.cardname span{font-size:12px}
  .panel-top h2{font-size:26px}.panel-content{padding:14px}.order-item .thumb{width:66px;height:94px}.controls{gap:8px}
  .product-title h2{font-size:28px}.gallery{height:34vh}
