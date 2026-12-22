@@ -112,81 +112,51 @@ test('campaign films support partial playback and seeking', async t => {
   assert.equal(await page.text(), 'home');
 });
 
-test('each launch product and every valid combination can be saved', async t => {
+const match = { id: 'match', finish: 'Liquid Silver', quantity: 1 };
+const sport = { id: 'sport', finish: 'Club', quantity: 2 };
+
+test('both trios support all six finishes and preserve edition names', async t => {
   const { post, dir } = await fixture(t, true);
-  const variants = (id, fields = {}) => Object.entries(fields).reduce(
-    (rows, [key, values]) => rows.flatMap(row => values.map(value => ({ ...row, [key]: value }))),
-    [{ id, quantity: 1 }]
-  );
-  const duo = { cheek: ['Poplin', 'Suede', 'Velvet'], lip: ['Poplin', 'Suede', 'Satin', 'Velvet'] };
-  const sleeve = { finish: ['Ice', 'Bordeaux', 'Ink'] };
-  const pen = { liner: ['Rosewood', 'Cocoa', 'Plum'] };
-  const bronze = { shade: ['Light', 'Medium', 'Tan', 'Deep'] };
   const items = [
-    ...variants('match', duo), ...variants('bronze', bronze), ...variants('wake'), ...variants('pen', pen),
-    ...variants('fold', sleeve), ...variants('compact', { finish: [...sleeve.finish, 'Butter'] }),
-    ...variants('wakesleeve', sleeve), ...variants('pensleeve', sleeve),
-    ...variants('cuff', { finish: ['Silver', 'Gold'] }),
-    ...variants('tint', { finish: ['Rose', 'Smoke', 'Havana'] }),
-    ...variants('claw', { finish: ['Havana', 'Ice', 'Bordeaux'] }),
-    ...variants('clip'), ...variants('brush'), ...variants('loop'),
-    ...variants('foldset', { ...duo, ...sleeve }), ...variants('bronzeset', bronze),
-    ...variants('lipset', { ...duo, ...pen }), ...variants('fullset', { ...duo, ...pen, ...bronze }),
-    ...variants('wardrobe', { ...duo, ...pen, ...bronze, ...sleeve })
+    ...['Bordeaux', 'Ice', 'Safari', 'Liquid Silver', 'Noir', 'After Hours']
+      .map(finish => ({ ...match, finish })),
+    ...['Aero', 'Rally', 'Glide', 'Club', 'Sorbet', 'Chrome']
+      .map(finish => ({ ...sport, finish }))
   ];
-  // Keep each request within the public limit of 48 lines.
-  for (let i = 0; i < items.length; i += 48) {
-    const email = 'selection' + i + '@example.com';
-    const batch = items.slice(i, i + 48);
-    assert.equal((await post({ email, consent: true, items: batch })).status, 200);
-  }
-  const saved = new Map();
-  for (const file of await readdir(dir)) {
-    const lead = JSON.parse(await readFile(join(dir, file), 'utf8'));
-    saved.set(lead.email, lead.items);
-  }
-  for (let i = 0; i < items.length; i += 48) {
-    const expected = items.slice(i, i + 48).map(item =>
-      Object.fromEntries(Object.entries(item).map(([field, value]) =>
-        [field, typeof value === 'string' ? value.toLowerCase() : value])));
-    assert.deepEqual(saved.get('selection' + i + '@example.com'), expected);
-  }
+  const res = await post({ email: 'selection@example.com', consent: true, items });
+  assert.equal(res.status, 200);
+  const files = await readdir(dir);
+  assert.equal(files.length, 1);
+  const lead = JSON.parse(await readFile(join(dir, files[0]), 'utf8'));
+  assert.deepEqual(lead.items, items);
 });
 
-const pair = { cheek: 'Velvet', lip: 'Satin' };
-const face = { ...pair, liner: 'Plum', shade: 'Deep' };
 const invalidCases = {
-  'singles, incomplete duos and invalid makeup shades': [
-    { id: 'cheek', cheek: 'Poplin' }, { id: 'lip', lip: 'Satin' },
-    { id: 'match', cheek: 'Suede' }, { id: 'match', lip: 'Satin' },
-    { id: 'match', cheek: 'Satin', lip: 'Poplin' },
-    { id: 'match', cheek: 'Suede', lip: 'Medium' },
-    { id: 'bronze' }, { id: 'bronze', shade: 'Velvet' },
-    { id: 'pen' }, { id: 'pen', liner: 'Poplin' }, { id: 'pen', liner: ['Plum'] },
-    { id: 'carryset', ...pair }, { id: '__proto__' }, { id: 'constructor' }
+  'singles, duos, previous sets and unsupported IDs': [
+    ...['cheek', 'lip', 'pen', 'wake', 'bronze', 'fold', 'brush', 'clip', 'claw',
+      'foldset', 'lipset', 'wardrobe', 'fullset', 'duo', '__proto__', 'constructor']
+      .map(id => ({ id, finish: 'Ice', quantity: 1 })),
+    { id: 'match', cheek: 'Velvet', lip: 'Satin', quantity: 1 },
+    { ...match, id: ['match'] }
   ],
-  'missing or incompatible accessory finishes': [
-    ...['fold', 'compact', 'wakesleeve', 'pensleeve', 'cuff', 'tint', 'claw'].map(id => ({ id })),
-    ...['fold', 'wakesleeve', 'pensleeve'].map(id => ({ id, finish: 'Butter' })),
-    { id: 'compact', finish: 'Gold' }, { id: 'cuff', finish: 'Ice' },
-    { id: 'tint', finish: 'Bordeaux' }, { id: 'claw', finish: 'Ink' }
+  'missing, misspelled or incompatible sleeves and extra options': [
+    { id: 'match', quantity: 1 }, { id: 'sport', quantity: 1 },
+    ...[null, '', 'ice', ' Ice ', 'Ink', 'Chrome', 'Club', ['Bordeaux']]
+      .map(finish => ({ ...match, finish })),
+    ...['Noir', 'After Hours', 'Ice', 'Glider'].map(finish => ({ ...sport, finish })),
+    ...['cheek', 'lip', 'liner', 'shade', 'clip'].map(field => ({ ...match, [field]: 'Satin' }))
   ],
-  'incomplete sets or unsupported options': [
-    { id: 'foldset', ...pair }, { id: 'foldset', ...pair, finish: 'Butter' },
-    { id: 'foldset', cheek: 'Velvet', finish: 'Ink' },
-    { id: 'bronzeset', shade: null }, { id: 'bronzeset', shade: 'Fair' },
-    { id: 'lipset', ...pair }, { id: 'lipset', ...pair, liner: 'Ink' },
-    { id: 'lipset', lip: 'Poplin', liner: 'Plum' },
-    { id: 'fullset', ...pair, shade: 'Tan' }, { id: 'fullset', ...pair, liner: 'Cocoa' },
-    { id: 'wardrobe', ...face }, { id: 'wardrobe', ...face, finish: 'Butter' },
-    ...Object.keys(face).map(field => ({ id: 'wardrobe', ...face, [field]: '', finish: 'Bordeaux' }))
+  'missing and out-of-range quantities and malformed rows': [
+    { id: 'sport', finish: 'Aero' }, { quantity: 1, finish: 'Ice' },
+    ...[null, true, '1', 0, -1, 1.5, 100].map(quantity => ({ ...match, quantity })),
+    null, 2, 'sport', ['match', 'Ice', 1]
   ]
 };
 for (const [description, cases] of Object.entries(invalidCases)) {
   test('rejects ' + description, async t => {
     const { post, dir } = await fixture(t, true);
     for (const item of cases) {
-      const items = [{ id: 'brush' }, item];
+      const items = [sport, item];
       const res = await post({ email: 'selection@example.com', consent: true, items });
       assert.equal(res.status, 400, JSON.stringify(item));
     }
@@ -197,17 +167,11 @@ for (const [description, cases] of Object.entries(invalidCases)) {
 test('opt-in waitlist validates and atomically deduplicates all submissions', async t => {
   const { send, post, dir } = await fixture(t, true);
   assert.deepEqual(await (await send('/api/config')).json(), { waitlistEnabled: true });
-  const valid = { email: ' Test@Example.COM ', consent: true, items: [
-    { id: 'match', cheek: 'Velvet', lip: 'Satin', quantity: 1, ignored: 'unused' },
-    { id: 'bronze', shade: ' Medium ', quantity: 2 },
-    { id: 'fold', finish: ' ICE ', quantity: 1, clip: true },
-    { id: ' WAKE ', shade: 'Tan', liner: 'Cocoa', finish: 'Gold', ...pair },
-    { id: 'wardrobe', ...face, finish: 'Ink', clip: true },
-  ] };
+  const valid = { email: ' Test@Example.COM ', consent: true, items: [match, sport] };
   assert.equal((await post({ ...valid, consent: false })).status, 400);
   assert.equal((await post({ ...valid, email: 'not-an-email' })).status, 400);
-  assert.equal((await post({ ...valid, items: [{ id: 'fold', finish: 'Ice', quantity: -1 }] })).status, 400);
-  assert.equal((await post({ ...valid, items: [{ id: 'unknown' }] })).status, 400);
+  assert.equal((await post({ ...valid, items: Array(49).fill(match) })).status, 400);
+  assert.equal((await post(valid, { 'Sec-Fetch-Site': 'cross-site' })).status, 403);
   assert.equal((await post('{')).status, 400);
   assert.equal((await post(valid, { 'Content-Type': 'text/plain' })).status, 415);
   assert.equal((await post('x'.repeat(9000))).status, 413);
@@ -223,13 +187,6 @@ test('opt-in waitlist validates and atomically deduplicates all submissions', as
   assert.equal(lead.email, 'test@example.com');
   assert.equal(lead.consent, true);
   assert.ok(Date.parse(lead.createdAt));
-  assert.deepEqual(lead.items[0], { id: 'match', cheek: 'velvet', lip: 'satin', quantity: 1 });
-  assert.deepEqual(lead.items[1], { id: 'bronze', quantity: 2, shade: 'medium' });
-  assert.deepEqual(lead.items[2], { id: 'fold', quantity: 1, finish: 'ice' });
-  assert.deepEqual(lead.items[3], { id: 'wake', quantity: 1 });
-  assert.deepEqual(lead.items[4], {
-    id: 'wardrobe', quantity: 1, cheek: 'velvet', lip: 'satin', liner: 'plum', shade: 'deep', finish: 'ink'
-  });
-  assert.equal(lead.items.length, 5);
+  assert.deepEqual(lead.items, valid.items);
   assert.equal((await send('/waitlist/' + files[0])).status, 404);
 });

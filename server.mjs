@@ -33,24 +33,10 @@ async function initWaitlist() {
 }
 const store = await initWaitlist();
 
-const match = { cheek: ['poplin', 'suede', 'velvet'], lip: ['poplin', 'suede', 'satin', 'velvet'] };
-const bronze = { shade: ['light', 'medium', 'tan', 'deep'] };
-const pen = { liner: ['rosewood', 'cocoa', 'plum'] };
-const sleeve = { finish: ['ice', 'bordeaux', 'ink'] };
-const productOptions = {
-  match, bronze, wake: {}, pen,
-  fold: sleeve, compact: { finish: [...sleeve.finish, 'butter'] },
-  wakesleeve: sleeve, pensleeve: sleeve,
-  cuff: { finish: ['silver', 'gold'] },
-  tint: { finish: ['rose', 'smoke', 'havana'] },
-  claw: { finish: ['havana', 'ice', 'bordeaux'] },
-  clip: {}, brush: {}, loop: {},
-  foldset: { ...match, ...sleeve },
-  bronzeset: bronze,
-  lipset: { ...match, ...pen },
-  fullset: { ...match, ...pen, ...bronze },
-  wardrobe: { ...match, ...pen, ...bronze, ...sleeve }
-};
+const trioFinishes = new Map([
+  ['match', ['Bordeaux', 'Ice', 'Safari', 'Liquid Silver', 'Noir', 'After Hours']],
+  ['sport', ['Aero', 'Rally', 'Glide', 'Club', 'Sorbet', 'Chrome']]
+]);
 function normalize(input) {
   if (!input || input.consent !== true || typeof input.email !== 'string') return;
   const email = input.email.trim().toLowerCase();
@@ -60,23 +46,13 @@ function normalize(input) {
   if (!Array.isArray(items) || items.length > 48) return;
   const selected = [];
   for (const item of items) {
-    if (!item || typeof item !== 'object') return;
-    const id = optionName(item.id);
-    if (!Object.hasOwn(productOptions, id)) return;
-    const { quantity = 1 } = item;
+    if (!item || typeof item !== 'object' || Object.keys(item).length !== 3) return;
+    const { id, quantity, finish } = item;
+    if (!trioFinishes.get(id)?.includes(finish)) return;
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) return;
-    const row = { id, quantity };
-    for (const [field, allowed] of Object.entries(productOptions[id])) {
-      const value = optionName(item[field]);
-      if (!allowed.includes(value)) return;
-      row[field] = value;
-    }
-    selected.push(row);
+    selected.push({ id, quantity, finish });
   }
   return { email, consent: true, createdAt: new Date().toISOString(), items: selected };
-}
-function optionName(name) {
-  return typeof name === 'string' ? name.trim().toLowerCase() : '';
 }
 
 // One Render instance and one writer. Repeated signups never overwrite the first selection.

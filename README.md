@@ -1,19 +1,17 @@
-# +1 Beauty by Caro Daur
+# +1 by Caro Daur
 
-Die zweisprachige Boutique und das deutschsprachige Markenbuch sind eine öffentliche Designvorschau. Die Kampagnenmotive und Produktbilder sind KI-Entwürfe. Originalporträts sind im Projekt nicht enthalten. Die Preise und Rezepturen sind Vorschläge. Der Shop verarbeitet keine Käufe, Zahlungen oder Versandaufträge.
+Die [Boutique](https://plus-one-boutique.onrender.com/) und das [Markenbuch](https://plus-one-boutique.onrender.com/konzept) sind eine öffentliche Designvorschau. Die Bilder sind KI-Entwürfe und 3D-Visualisierungen. Die Seite verarbeitet keine Bestellungen oder Zahlungen.
 
-## Drop 01 · Beauty on the run.
+## Zwei Trios
 
-- The Match kostet 55 €. Ein Creme-Blush und ein getönter Peptid-Lippenbalsam bilden zusammen ein Duo. Drei Blushtöne und vier Lippenfarben ergeben zwölf Kombinationen. Links zu früheren Einzelartikeln öffnen das Duo.
-- Lip Pen für 22 € gibt es in drei Konturtönen. Wake Me Up Cream für 42 € kommt im kompakten 30-ml-Pumpspender mit klarer Schutzkappe. Soft Bronze für 36 € gibt es in vier Farbtiefen von Light bis Deep.
-- Fold Duo, Fold Pen, Fold Cream und Fold Compact gibt es in Ice, Bordeaux und Ink. Fold Compact bietet zusätzlich Butter. Tint Pocket und Cuff sind alternative Hüllen für The Match.
-- The Claw besteht aus zwei gekreuzten Acetatbändern mit einer abnehmbaren Lederschlaufe für den Taschenhenkel. Die Pocket Brush beinhaltet eine bündige Kappe und einen Metall-Sleeve ohne Anhängerring. Dazu kommen The Clip und die passende Lederschlaufe The Loop. The Clip wird ausschließlich separat angeboten.
-- The Fold Set kostet 99 €, The Bronze Set 55 € und The Lip Set 69 €. The Full Set enthält alle vier Kosmetikprodukte für 139 €. The Wardrobe für 319 € ergänzt sie um vier Fold-Hüllen in einer gemeinsamen Farbe und die Pocket Brush. Die Einzelpreise ergeben zusammen 365 €.
-- `/#accessories`, `/#sets` und `/konzept#accessoires` führen zur jeweiligen Auswahl. Beispiele für direkte Produktlinks sind `/?product=wardrobe&finish=Ink`, `/?product=tint&finish=Havana` und `/?product=claw&finish=Havana`.
+| Set | Produkte | Sleeve | Film |
+|---|---|---|---|
+| [The Match Trio](https://plus-one-boutique.onrender.com/#match) | Cream Blush, Peptide Lip Serum, Sculpt Lip Pen | Bordeaux, Ice, Safari, Liquid Silver, Noir, After Hours | [46 s](https://plus-one-boutique.onrender.com/?film=match) |
+| [The Match Point](https://plus-one-boutique.onrender.com/#sport) | Fresh Roll, Sleek Stick, Skin Scent | Aero, Rally, Glide, Club, Sorbet, Chrome | [24 s](https://plus-one-boutique.onrender.com/?film=sport) |
 
-## +1 Sport
+Jedes Set enthält drei magnetisch verbundene Produkte und einen Sleeve nach Wahl. Die [Verpackungsansichten](https://plus-one-boutique.onrender.com/#boxes) zeigen die Boxen mit Bordeaux und Club. Auf der Rückseite beider Trios rastet der schmale Pen an den beiden anderen Komponenten ein. Im Beauty-Film ist die Montage zu sehen. Der Sport-Film zeigt die sechs Sport-Varianten.
 
-Der Produktfilm „The Match Point“ lässt sich über den Einstieg, [Sport](https://plus-one-boutique.onrender.com/#sport) und [das Markenbuch](https://plus-one-boutique.onrender.com/konzept#sport) starten. Die 24 Sekunden lange MP4-Datei mit H.264 und AAC liegt unter `public/assets/match-point.mp4`. Der Server unterstützt einzelne Byte-Bereiche für die Videowiedergabe. Die vier zusätzlichen KI-Motive verteilen sich auf die Sportserie und die Abendkampagne. Das Sport-Trio ist ein Kampagnenentwurf und gehört nicht zu den bestellbaren Sets.
+Die MP4-Dateien unter `public/assets/the-match.mp4` und `public/assets/match-point.mp4` enthalten H.264 in 720 × 1280 und AAC-Stereo. Die Boutique lädt das Video beim Öffnen des Players. Die Webseite unterstützt Byte-Bereiche für die Wiedergabe.
 
 ## Lokal starten
 
@@ -26,42 +24,32 @@ npm start
 
 Der Dienst lauscht auf `0.0.0.0` und dem von der Umgebung gesetzten `PORT`. Lokal ist der Standardport 10000.
 
-- Die Boutique öffnet unter [localhost:10000](http://localhost:10000/).
-- Das Markenbuch steht unter [/konzept](http://localhost:10000/konzept).
-- Ein geteilter Look öffnet direkt die Farbauswahl, etwa [Suede × Satin](http://localhost:10000/?product=match&cheek=Suede&lip=Satin).
+- [Boutique](http://localhost:10000/) und [Markenbuch](http://localhost:10000/konzept)
+- Auswahl teilen über [Beauty in Liquid Silver](http://localhost:10000/?product=match&finish=Liquid%20Silver) oder [Sport in Club](http://localhost:10000/?product=sport&finish=Club)
 - Die technische Prüfung erfolgt über [/healthz](http://localhost:10000/healthz).
 
 ## Render
 
-Das Repository enthält eine `render.yaml` für einen Node-Webservice in Frankfurt im Free-Tarif. Für einen bereits angelegten Webservice die bestehende Git-Verbindung verwenden. Ein zusätzlicher Blueprint würde einen zweiten Dienst anlegen.
+Der bestehende Node-Webservice `plus-one-boutique` in Frankfurt wird aus `main` veröffentlicht. `render.yaml` dokumentiert die Konfiguration. Die Git-Verbindung des Service nutzen, um eine doppelte Installation zu vermeiden.
 
 | Einstellung | Wert |
 |---|---|
-| Branch | main |
-| Runtime | Node |
 | Build | `node --check server.mjs` |
 | Start | `npm start` |
 | Health check | `/healthz` |
-| Region | Frankfurt |
 
-Für eine Neuinstallation [Render Web Service](https://dashboard.render.com/web/new) öffnen und das Repository auswählen. Render vergibt den Port. Ein kostenloser Dienst kann nach einer inaktiven Phase beim ersten Aufruf eine Startzeit benötigen.
+## Inhalte und Auswahl
 
-## Inhalte
+- `public/app.js` enthält beide Sets, Beschreibungen, Varianten, Filmzuordnung und deutsche und englische Texte. Änderungen an Varianten erfordern dieselben Bezeichnungen in `server.mjs`, Tests und Markenbuch.
+- `public/konzept.html` zeigt das deutschsprachige Markenbuch mit Verpackungen, Kampagnenplan und verlinkter Recherche.
+- `public/assets/` enthält lokale Bilder, Filme und Schriften. Die Schriftlizenzen stehen in `licenses/`. Die Vorschau ist öffentlich. `noindex` ist kein Zugriffsschutz.
+- Browser speichern die Tasche unter `plusone-trios-v1` und die Sprache unter `plusone-language`. Alte Einzelartikel werden nicht übernommen. Die Datenschutzfunktion löscht auch den früheren Schlüssel `plusone-bag`. Die Auswahl lässt sich als Textdatei herunterladen.
 
-- `public/app.js` enthält Preise, Farben, Kampagnen und deutsche sowie englische Texte. Bei Preisänderungen auch die Set-Ersparnis, die Schaltflächen und das Markenbuch prüfen.
-- `public/konzept.html` enthält Sortiment, CI, Kampagnenplan und die verlinkte Recherche.
-- `public/assets/` enthält lokale Bilder und Schriften. Die Schriftlizenzen stehen in `licenses/`.
-- Die Vorschau ist öffentlich abrufbar. Die Suchmaschinenanweisung noindex ist kein Zugriffsschutz. Keine internen Daten in öffentliche Dateien eintragen.
+## Optionale Gästeliste
 
-## Daten und optionale Gästeliste
+Die Gästeliste ist standardmäßig deaktiviert. Die Anwendung verschickt keine E-Mail. Vor einer Aktivierung die realen Betreiber-, Kontakt- und Datenschutzinformationen ergänzen und den Prozess für Einwilligung, Löschung und E-Mail-Versand festlegen.
 
-Die Anwendung speichert die Farbauswahl in der Tasche und die gewählte Sprache lokal im Browser. Über den Bereich Datenschutz kann beides entfernt werden. Die Auswahl lässt sich als Textdatei herunterladen. Die E-Mail-Gästeliste ist standardmäßig ausgeschaltet. Es wird keine E-Mail verschickt.
-
-Für eine spätere Aktivierung zuerst die tatsächlichen Betreiber-, Kontakt- und Datenschutzinformationen ergänzen und den Prozess für Einwilligung, Löschung und E-Mail-Versand festlegen. Ein kostenpflichtiger persistenter Datenträger oder eine andere dauerhafte Datenhaltung ist für echte Anmeldungen auf Render erforderlich. Ein einzelner Dienst mit einer Instanz und gemountetem Datenträger kann die integrierte Dateilösung verwenden.
-
-1. Einen persistenten Datenträger unter `/var/data` einbinden.
-2. `DATA_DIR=/var/data` und `WAITLIST_ENABLED=true` für den Service setzen.
-3. Die erste Anmeldung je normalisierter E-Mail-Adresse wird unter `$DATA_DIR/waitlist/` als JSON abgelegt. Dateien enthalten die Adresse im Klartext und sind nur serverseitig verfügbar. Keine echten Anmeldungen, Schlüssel oder Sicherungen in Git speichern.
-4. Über `GET /api/config` und eine eigene Testanmeldung die Konfiguration prüfen. `POST /api/waitlist` akzeptiert JSON mit `email`, `consent: true` und optional `items`. Kontaktaufnahme und Bezahlvorgänge sind separate Aufgaben.
-
-[Webservices](https://render.com/docs/web-services) · [Kostenloser Tarif](https://render.com/docs/free) · [Datenträger](https://render.com/docs/disks)
+1. Für einen Dienst mit einer Instanz einen persistenten Datenträger außerhalb des öffentlichen Ordners einbinden, beispielsweise unter `/var/data`.
+2. `DATA_DIR=/var/data` und `WAITLIST_ENABLED=true` setzen.
+3. Über `GET /api/config` und eine Testanmeldung prüfen. `POST /api/waitlist` akzeptiert JSON mit `email`, `consent: true` und optional `items`. Eine Auswahl enthält pro Eintrag genau `id`, `finish` und `quantity` von 1 bis 99.
+4. Die erste Anmeldung je normalisierter E-Mail-Adresse liegt unter `$DATA_DIR/waitlist/` im JSON-Format. Die Dateien enthalten die Adresse im Klartext und sind nur serverseitig verfügbar. Keine echten Anmeldungen, Schlüssel oder Sicherungen in Git speichern.
