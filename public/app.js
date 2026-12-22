@@ -191,8 +191,9 @@ function playFilm(fromCover){
  start.hidden=true;
  video.hidden=false;
  video.onerror=()=>{link.hidden=false};
- if(fromCover){
-   if(location.hash!=='#sport')history.replaceState(null,'','#sport');
+ if(fromCover&&location.hash!=='#sport')history.replaceState(null,'','#sport');
+ const bounds=video.getBoundingClientRect();
+ if(fromCover||bounds.bottom>window.innerHeight||bounds.top<$('#header').offsetHeight){
    video.scrollIntoView({block:'center',behavior:'instant'});
  }
  video.focus({preventScroll:true});
@@ -233,7 +234,7 @@ function scene(){
  <div class="catalog"><div class="sect"><h2>${t('Weitere Sets','More sets')}</h2></div><div class="grid">${sets.slice(1).map(tile).join('')}</div></div></section>
  <section id="campaign" class="campaign"></section>`;
  accessoriesSection();campaignSection();
- filmVisibility?.observe($('.reel'));
+ filmVisibility?.observe($('#sportFilm'));
 }
 const categories=()=>[['all',t('Alle','All')],['match','The Match'],['pen','Lip Pen'],['wake','Wake Me Up'],['bronze','Soft Bronze'],['claw',t('Haare','Hair')]];
 function accessoriesSection(){
