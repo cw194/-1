@@ -58,9 +58,9 @@ const sets = [
 ];
 const byId = id => sets.find(p => p.id === id);
 const campaignFilm = {
-  id:'campaign', title:'Court to Midnight', seconds:24,
-  film:'court-to-midnight', poster:'court-to-midnight',
-  synopsis:['KI-Fotofilm mit Originalmusik','AI photo film with original music']
+  id:'campaign', title:'Court to Midnight', seconds:14,
+  film:'court-to-midnight-motion', poster:'court-to-midnight',
+  synopsis:['KI-generierter Film mit Originalmusik','AI-generated film with an original score']
 };
 const filmById = id => id===campaignFilm.id ? campaignFilm : byId(id);
 const variant = (p, finish) => p?.variants.find(v => v[0] === finish);
@@ -85,7 +85,7 @@ const bagIcon = icon('M4 7.7H20L21 21H3ZM8.5 9V6a3.5 3.5 0 1 1 7 0v3');
 const shareIcon = icon('M12 15V2M7 7L12 2L17 7M7 10H4V22H20V10H17');
 const logo = '<img src="/assets/mark.svg" alt="+1" width="50" height="40">';
 const filmButton = p => `<button type="button" class="play" data-film="${p.id}" aria-label="${p.title} · ${t('Film abspielen','Play film')} · 00:${p.seconds}">${play} Film <span>00:${p.seconds}</span></button>`;
-const filmLabel = () => `${campaignFilm.title} · ${t('KI-Fotofilm abspielen','Play AI photo film')} · 00:${campaignFilm.seconds}`;
+const filmLabel = () => `${campaignFilm.title} · ${t('KI-generierten Film abspielen','Play AI-generated film')} · 00:${campaignFilm.seconds}`;
 function header() {
   $('.skip').textContent=t('Zur Kollektion','Skip to collection');
   $('#header').innerHTML=`<nav aria-label="${t('Hauptmenü','Primary')}">
@@ -202,9 +202,9 @@ function campaign() {
     <figcaption>${time}</figcaption>
   </figure>`);
   $('#campaign').innerHTML=`<div class="title-block">
-    <span class="eyebrow">${t('KI-Fotofilm','AI photo film')} &nbsp; / &nbsp; Caro Daur</span>
+    <span class="eyebrow">${t('Kampagnenfilm','Campaign film')} &nbsp; / &nbsp; Caro Daur</span>
     <h2 id="campaign-title">${campaignFilm.title}</h2>
-    <p>${t('Vom Tennisplatz ins Café, vom Café ins Blitzlicht.','From the court to the café, from coffee to camera flashes.')}</p>
+    <p>${t('Vom ersten Aufschlag bis ins Blitzlicht. Dazwischen ein Espresso.','From the first serve to the camera flashes. An espresso in between.')}</p>
   </div>
   <div class="portraits">
     ${frames[0]}${frames[1]}
@@ -215,7 +215,7 @@ function campaign() {
     </button>
     ${frames[2]}${frames[3]}
   </div>
-  <p class="note">${t('KI-Kampagne mit 3D-Produktaufnahmen und Originalmusik','AI campaign with 3D product shots and original music')}</p>`;
+  <p class="note">${tr(campaignFilm.synopsis)}</p>`;
 }
 function render() {
   document.documentElement.lang=en?'en':'de';

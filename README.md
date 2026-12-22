@@ -15,7 +15,7 @@ Die MP4-Dateien unter `public/assets/the-match.mp4` und `public/assets/match-poi
 
 ## Court to Midnight
 
-Der [KI-Fotofilm](https://plus-one-boutique.onrender.com/?film=campaign) begleitet Caro Daur vom Tennisplatz über einen Kaffee bis zum Abendtermin. Das 24 Sekunden lange Hochformat kombiniert Kampagnenmotive, 3D-Produktaufnahmen und Originalmusik. Der Film startet über die Kopfzeile oder das Poster im [Kampagnenbereich](https://plus-one-boutique.onrender.com/#campaign). Beim Aufruf des direkten Links öffnet sich der Player mit den Wiedergabesteuerungen. Film und Poster liegen unter `public/assets/court-to-midnight.mp4` und `public/assets/court-to-midnight.webp`.
+Der [KI-generierte Kampagnenfilm](https://plus-one-boutique.onrender.com/?film=campaign) begleitet Caro Daur vom Tennisplatz über einen Espresso bis zum Abendtermin. Der Hochformatfilm mit Originalmusik startet über die Kopfzeile oder das Poster im [Kampagnenbereich](https://plus-one-boutique.onrender.com/#campaign). Beim Aufruf des direkten Links öffnet sich der Player mit den Wiedergabesteuerungen. Film und Poster liegen unter `public/assets/court-to-midnight-motion.mp4` und `public/assets/court-to-midnight.webp`.
 
 ## Lokal starten
 
