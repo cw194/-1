@@ -114,7 +114,7 @@ test('campaign films support partial playback and seeking', async t => {
 
 test('MP4 links trigger a named download only when explicitly requested', async t => {
   const { send, root } = await fixture(t, false);
-  const url = '/assets/court-to-midnight-club.mp4';
+  const url = '/assets/run-to-club.mp4';
   const data = Buffer.from('mock film');
   await mkdir(join(root, 'assets'));
   await writeFile(join(root, url), data);
@@ -125,7 +125,7 @@ test('MP4 links trigger a named download only when explicitly requested', async 
   }
   const download = await send(url + '?download=1');
   assert.equal(download.status, 200);
-  assert.equal(download.headers.get('content-disposition'), 'attachment; filename="court-to-midnight-club.mp4"');
+  assert.equal(download.headers.get('content-disposition'), 'attachment; filename="run-to-club.mp4"');
   assert.equal(download.headers.get('content-type'), 'video/mp4');
   assert.deepEqual(Buffer.from(await download.arrayBuffer()), data);
   const resume = await send(url + '?download=1', { headers: { Range: 'bytes=3-' } });
@@ -211,4 +211,22 @@ test('opt-in waitlist validates and atomically deduplicates all submissions', as
   assert.ok(Date.parse(lead.createdAt));
   assert.deepEqual(lead.items, valid.items);
   assert.equal((await send('/waitlist/' + files[0])).status, 404);
+});
+
+test('campaign player, fallback and brand book point to the same web film', async () => {
+  const fromSite = file => readFile(new URL('../public/' + file, import.meta.url));
+  const [app, home, book] = await Promise.all(['app.js', 'index.html', 'konzept.html'].map(async name => String(await fromSite(name))));
+  assert.match(app, /id:'campaign', title:'Beauty On the Run', seconds:34/);
+  assert.match(app, /film:'run-to-club', poster:'run-to-club'/);
+  assert.equal(app.split('href="/?film=campaign"').length - 1, 2);
+  assert.ok(book.includes('href="/?film=campaign"'));
+  assert.ok(home.includes('/assets/run-to-club.mp4?download=1'));
+  const mp4 = await fromSite('assets/run-to-club.mp4');
+  assert.equal(mp4.toString('ascii', 4, 8), 'ftyp');
+  assert.ok(mp4.indexOf('moov') > 0 && mp4.indexOf('moov') < mp4.indexOf('mdat'));
+  for (const name of ['run-to-club','run-portrait','run-club-sleeve','run-bordeaux','run-night']) {
+    assert.ok(app.includes("'" + name + "'"));
+    assert.ok((name === 'run-to-club' ? home : book).includes('/assets/' + name + '.webp'));
+    assert.equal((await fromSite('assets/' + name + '.webp')).toString('ascii',8,12), 'WEBP');
+  }
 });

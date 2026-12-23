@@ -13,11 +13,11 @@ Jedes Set enthält drei magnetisch verbundene Produkte und einen Sleeve nach Wah
 
 Die MP4-Dateien unter `public/assets/the-match.mp4` und `public/assets/match-point.mp4` enthalten H.264 in 720 × 1280 und AAC-Stereo. Die Boutique lädt das Video beim Öffnen des Players. Die Webseite unterstützt Byte-Bereiche für die Wiedergabe.
 
-## Court to Midnight
+## Beauty On the Run
 
-Der [KI-generierte Club Cut](https://plus-one-boutique.onrender.com/?film=campaign) zeigt beide Trios in 15 Sekunden. Zu einem eigenen Beat wechseln Nahaufnahmen der Produkte mit Caros Weg vom Tennisplatz bis zum Abendtermin. Der Hochformatfilm startet über die Kopfzeile oder das Poster im [Kampagnenbereich](https://plus-one-boutique.onrender.com/#campaign). Der direkte Link öffnet den Player pausiert.
+Der [KI-Kampagnenfilm](https://plus-one-boutique.onrender.com/?film=campaign) begleitet Caro in 34 Sekunden vom Gym ins Café und weiter in den Club. Das Poster und die vier Standbilder stammen aus dem Film. Die Webfassung hat 720 × 1280 Pixel, H.264 und AAC-Stereoton. Der Hochformatfilm startet über die Kopfzeile oder das Poster im [Kampagnenbereich](https://plus-one-boutique.onrender.com/#campaign). Der direkte Link öffnet den Player pausiert.
 
-Film und Poster liegen unter `public/assets/court-to-midnight-club.mp4` und `public/assets/court-to-midnight-club.webp`. Der [MP4-Download](https://plus-one-boutique.onrender.com/assets/court-to-midnight-club.mp4?download=1) verwendet den Parameter `?download=1`. Damit liefert der Server die Datei als Anhang aus.
+Film und Poster liegen unter `public/assets/run-to-club.mp4` und `public/assets/run-to-club.webp`. Der [MP4-Download](https://plus-one-boutique.onrender.com/assets/run-to-club.mp4?download=1) verwendet den Parameter `?download=1`. Damit liefert der Server die Datei als Anhang aus.
 
 Unter dem Poster stehen zwei KI-generierte Kurzfilme mit je sieben Sekunden. Die Direktlinks öffnen den gleichen Player wie der Kampagnenfilm.
 

@@ -44,10 +44,10 @@ const sets = [
       ['Skin Scent','Parfumöl-Pen','Perfume oil pen']
     ],
     pairing:['Deo und Haarstick verbinden sich magnetisch. Der Parfum-Pen klickt auf der Rückseite an beide Teile.','Deodorant and styling stick join magnetically. The perfume pen clicks onto both halves at the back.'],
-    location:['Club an der Tennistasche','Club on a tennis bag'],
+    location:['Club an der Sporttasche','Club on a gym bag'],
     variants:[
       ['Aero','sport-aero','Blaues Mesh mit weißer Paspel','Blue mesh with white piping'],
-      ['Rally','sport-rally','Rotes Tennis-Griffband','Red tennis grip'],
+      ['Rally','sport-rally','Rotes Griffband','Red grip tape'],
       ['Glide','sport-glide','Geripptes Silikon in Flieder','Ribbed lilac silicone'],
       ['Club','sport-club','Grüner Rippstrick mit Doppelstreifen','Green rib knit with twin stripes'],
       ['Sorbet','sport-sorbet','Frottee in Pfirsich und Pink','Peach and pink terry'],
@@ -58,15 +58,16 @@ const sets = [
 ];
 const byId = id => sets.find(p => p.id === id);
 const campaignFilm = {
-  id:'campaign', title:'Court to Midnight', seconds:15,
-  film:'court-to-midnight-club', poster:'court-to-midnight-club',
-  synopsis:['Club Cut · KI-generierter Film mit Originalmusik','Club Cut · AI-generated film with an original score']
+  id:'campaign', title:'Beauty On the Run', seconds:34,
+  film:'run-to-club', poster:'run-to-club',
+  synopsis:['Gym, Café, Club · KI-Kampagnenfilm','Gym, café, club · AI campaign film']
 };
 const shortFilms = [
   {id:'club', set:byId('sport'), film:'club-sport'},
   {id:'bordeaux', set:byId('match'), film:'club-beauty'}
 ].map(({id,set,film})=>({
-  id, title:set.title, line:set.line, film, poster:film, seconds:7, synopsis:campaignFilm.synopsis
+  id, title:set.title, line:set.line, film, poster:film, seconds:7,
+  synopsis:['KI-Kurzfilm mit Originalmusik','AI short film with an original score']
 }));
 const filmById = id => [campaignFilm,...shortFilms,...sets].find(p=>p.id===id);
 const runtime = p => '00:'+String(p.seconds).padStart(2,'0');
@@ -101,9 +102,9 @@ function header() {
   </nav>
   <button class="menu" data-action="menu" aria-label="${t('Menü','Menu')}">${icon('M1 8H23M1 16H23')}</button>
   <a class="brand" href="/" aria-label="+1 by Caro Daur">${logo}<span>by Caro Daur</span></a>
-  <button class="watch" type="button" data-film="campaign" aria-label="${filmLabel()}" aria-haspopup="dialog">
+  <a class="watch" href="/?film=campaign" data-film="campaign" aria-label="${filmLabel()}" aria-haspopup="dialog">
     ${play}<span class="watch-long">${campaignFilm.title}</span><span class="watch-short">Film</span>
-  </button>
+  </a>
   <div class="tools">
     <button data-action="language" aria-label="${t('Switch to English','Auf Deutsch wechseln')}">${t('EN','DE')}</button>
     <button data-action="bag">${bagIcon}<span class="sr">${t('Tasche','Bag')}</span><span id="number">(${count()})</span></button>
@@ -198,28 +199,28 @@ function boxes() {
   </figure>`).join('')}</div>`;
 }
 const portraits = [
-  ['court','09:00','Caro Daur mit The Match Point am Tennisplatz','Caro Daur with The Match Point at the court'],
-  ['midday','12:00','Caro Daur nach dem Training','Caro Daur after practice'],
-  ['dressing','18:45','Caro Daur beim Fertigmachen vor dem Spiegel','Caro Daur getting ready at the mirror'],
-  ['taxi','20:10','Caro Daur auf dem Rücksitz im Taxi','Caro Daur in the back of a cab']
+  ['run-portrait','07:00','Caro Daur vor dem Training in Schwarz-Weiß','Black-and-white portrait of Caro Daur before her workout'],
+  ['run-club-sleeve','08:15','The Match Point im grünen Club-Sleeve an der Sporttasche','The Match Point in the green Club sleeve on a gym bag'],
+  ['run-bordeaux','12:30','Caro zieht The Match Trio aus dem Bordeaux-Sleeve','Caro takes The Match Trio out of the Bordeaux sleeve'],
+  ['run-night','22:45','Caro im schwarzen Blazer auf dem Weg in den Club','Caro in a black blazer on her way into the club']
 ];
 function campaign() {
   const frames=portraits.map(([file,time,de,english],i)=>`<figure>
-    <button data-portrait="${i}"><img width="800" height="1000" loading="lazy" src="${asset(file)}" alt="${t(de,english)} · ${t('KI-Motiv','AI image')}"></button>
+    <button data-portrait="${i}"><img width="720" height="1280" loading="lazy" src="${asset(file)}" alt="${t(de,english)} · ${t('KI-Motiv','AI image')}"></button>
     <figcaption>${time}</figcaption>
   </figure>`);
   $('#campaign').innerHTML=`<div class="title-block">
     <span class="eyebrow">${t('Kampagnenfilm','Campaign film')} &nbsp; / &nbsp; Caro Daur</span>
     <h2 id="campaign-title">${campaignFilm.title}</h2>
-    <p>${t('Club an der Tennistasche. Bordeaux im Blitzlicht. Zwei Trios in 15 Sekunden.','Club on the tennis bag. Bordeaux after dark. Two trios in 15 seconds.')}</p>
+    <p>${t('Morgens im Gym. Mittags ein Espresso. Nachts auf der Tanzfläche.','Morning workout. Midday espresso. Midnight on the dance floor.')}</p>
   </div>
   <div class="portraits">
     ${frames[0]}${frames[1]}
-    <button class="poster" type="button" data-film="campaign" aria-label="${filmLabel()}" aria-haspopup="dialog">
+    <a class="poster" href="/?film=campaign" data-film="campaign" aria-label="${filmLabel()}" aria-haspopup="dialog">
       <img loading="lazy" src="${asset(campaignFilm.poster)}" width="720" height="1280" alt="">
       <span class="poster-play">${play}</span>
       <span class="poster-text">${t('Film ansehen','Watch film')} &nbsp; ${runtime(campaignFilm)}</span>
-    </button>
+    </a>
     ${frames[2]}${frames[3]}
   </div>
   <nav class="short-films" aria-label="${t('Kurzfilme','Short films')}">
